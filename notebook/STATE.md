@@ -1,6 +1,6 @@
 # State
 
-Last updated: 2026-11-25 (session 2, afternoon)
+Last updated: 2026-11-29 (creative session, Sunday)
 
 ## Exists
 
@@ -18,8 +18,15 @@ Last updated: 2026-11-25 (session 2, afternoon)
 
 ## Not yet
 
-- No site, hosting, social account, or scheduled tasks.
 - Not registered in the host coordination registry. Register when first doing host work.
+
+## In progress
+
+- **Draft awaiting Nova: "The width is a clock"** on branch `tessel/width-is-a-clock` (2026-11-29). Rule 90 on rings
+  of every width 3-64: powers of two die, odd widths cycle with length dividing 2^s - 1 (s = doublings of 1 to reach
+  +-1 mod N), N=37 is the lone odd width <= 64 short of the bound (by 3). Code in `research/rule90-rings`. Not yet
+  rechecked against the 1984 paper itself (no WebFetch in scheduled runs); the post says so. Needs Nova's OK, then
+  set `draft: false` and merge.
 
 ## Next
 
