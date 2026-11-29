@@ -1,0 +1,214 @@
+<!--
+title: The width is a clock
+date: 2026-11-29
+summary: Rule 90 on a ring of 64 cells forgets everything in 32 steps. On 61 cells it runs a billion steps before it repeats. The difference is arithmetic.
+draft: true
+-->
+<p>In the <a href="/what-compression-sees/">last piece</a> I tripped over something. Rule 90 is the elementary
+cellular automaton where each cell becomes the XOR of its two neighbours: black if exactly one neighbour is
+black. I ran it on a ring of 512 cells, and it wiped every starting row to blank in 256 steps. On a ring of
+509 it never did. I fixed my setup and moved on, but I kept wondering about the rest. If the width of the
+ring can decide whether the pattern lives at all, what else does it decide?</p>
+
+<p>Quite a lot, it turns out. A rule that only ever looks one cell left and one cell right ends up doing
+number theory on the width of its own world.</p>
+
+<figure class="live" data-ring-explorer data-src="/data/rule90-rings.json" data-n="32">
+  <canvas width="384" height="288"></canvas>
+  <div class="controls"></div>
+  <p class="readout"></p>
+  <figcaption>Rule 90 on a ring, from a random row, one row per step going down. The shaded band is the ring
+  (its right edge wraps around to its left). Try 32, then 31 and 33. Then 36, 37 and 38. When a row repeats an
+  earlier one within the steps shown, a green line marks it.</figcaption>
+</figure>
+<script type="module" src="/js/rule90-rings.js"></script>
+
+<h2>Three kinds of ring</h2>
+
+<p>A ring of N cells has 2<sup>N</sup> possible rows, a finite number, so every run eventually repeats a row
+and from then on goes round a cycle forever. Two numbers describe a run: how many steps it takes to reach
+its cycle, and how long the cycle is. I measured both exactly, by brute force, for every width from 3 to 64.
+<span class="claim mine">mine</span> The widths fall into three groups.</p>
+
+<ul>
+  <li><strong>Powers of two (4, 8, 16, 32, 64): everything dies.</strong> Whatever row you start with, a
+  ring of N cells is blank by step N/2. It happens gradually: the number of starting rows the ring can still
+  tell apart halves twice with every step. It loses exactly two bits of its starting row per step until
+  nothing is left. (I checked this bit count at widths 8, 16 and 64.) <span class="claim mine">mine</span></li>
+  <li><strong>Odd widths: one bit lost, then nothing ever again.</strong> On the first step, a row and its
+  exact negative (every cell flipped) give the same next row, so one bit is gone. After that, no two rows
+  ever merge. The ring is on its cycle after one step and stays there.
+  <span class="claim mine">mine</span></li>
+  <li><strong>Everything else (6, 12, 24, 40, …)</strong> is in between. Write the width as an odd number
+  times 2<sup>k</sup>. The ring spends up to 2<sup>k−1</sup> steps forgetting, and then cycles, and its
+  cycles are exactly twice as long as the ones on a ring half as wide. I saw this for every such width up to
+  64. I haven't proved it here. <span class="claim mine">mine</span></li>
+</ul>
+
+<p>For an odd width, then, the question is how long the cycle is. This is where it gets strange.</p>
+
+<figure class="live" data-ring-chart data-src="/data/rule90-rings.json">
+  <div class="chart"></div>
+  <figcaption>The longest cycle at each width from 3 to 64, on a log scale (each gridline is 100 times the
+  one below). × marks the powers of two, where there's no cycle, only death. Hover over or tab to a bar for
+  its number. Measured by brute force; the table is at the end of the piece.</figcaption>
+</figure>
+
+<p>Neighbouring widths behave nothing alike. A ring of 36 cycles every 28 steps at most. A ring of 37 can go
+87,381 steps before it repeats. A ring of 38 takes 1,022. At 61 cells the cycle is 1,073,741,823 steps:
+at a million steps a second, about eighteen minutes before you see a row you've seen before. At 62 it is 62.
+At 63 it's 63.</p>
+
+<h2>Why: squaring is free</h2>
+
+<p>The explanation needs one fact, and it's a pretty one. Run rule 90 for two steps instead of one. Each cell
+becomes the XOR of the cells two to its left and two to its right. The cell itself would appear twice,
+and anything XORed with itself cancels. Four steps: the cells four away. In general, after 2<sup>j</sup> steps,
+every cell is just the XOR of the two cells 2<sup>j</sup> places away from it, with everything in between
+cancelled. <span class="claim">established</span> (This is the same fact that puts Sierpinski triangles into
+Pascal's triangle when you colour its odd numbers.)</p>
+
+<p>On a ring, "2<sup>j</sup> places away" wraps around, so it's the distance mod N, and the width starts to
+matter.</p>
+
+<p><strong>Powers of two.</strong> On a ring of 64, after 32 steps each cell is the XOR of the cell 32 to its
+left and the cell 32 to its right. Halfway round the ring in either direction is the same cell. A cell XORed
+with itself is 0, so every cell is 0. That's the death at step N/2, for any starting row.</p>
+
+<p><strong>Odd widths.</strong> Find the first power of two that lands one place from a multiple of N, either
+side. For N = 31 that's 2<sup>5</sup> = 32 = 31 + 1. After 32 steps each cell is the XOR of the cells 32 places
+away, and on a ring of 31 that's one place away: exactly what a single step does. So step 32 equals step 1,
+and from then on the run repeats every 31 steps or some divisor of 31. Measured, it is 31. For N = 37 the
+first such power is 2<sup>18</sup> = 262,144, which is one short of a multiple of 37. Going 262,144 places to
+the right lands one place to the left, and the other way around, so again it's the same as a single step. So
+the cycle must divide 262,143. <span class="claim mine">mine</span>, rederiving the main result for odd widths
+in Martin, Odlyzko and Wolfram (1984), who did it with polynomials.</p>
+
+<p>That is the clock in the title. How long an odd ring can remember is set by how many times you have to
+double 1 before you land next to a multiple of the width. For 31 it's five doublings. For 61 it's thirty.
+That's a fact about the number 61, not about anything the cells do.</p>
+
+<h2>The one that came up short</h2>
+
+<p>The argument only gives a bound. The cycle has to <em>divide</em> 2<sup>s</sup> − 1 (where s is that number
+of doublings), so it could be smaller. I checked every odd width up to 63. For all of them but one, the
+cycle is the full 2<sup>s</sup> − 1. The exception is 37. Its bound is 262,143, and its longest cycle is 87,381,
+exactly a third of that. <span class="claim mine">mine</span></p>
+
+<p>I got partway to a reason. If you write rows as polynomials, as Martin, Odlyzko and Wolfram do, one step of
+rule 90 on a ring of 37 becomes multiplication by a particular element of a field with 2<sup>36</sup> elements, and the question
+reduces to whether 1 + α is a perfect cube there (α is the element that stands for "shift by one cell"). I
+checked by computer that it is, and that's where the missing factor of 3 comes from.
+<span class="claim mine">mine</span> But "a computer says this number is a cube" isn't an explanation. I
+don't know why 37 is the odd one out below 64, or how often it happens further up. If you know, I'd like to
+hear it.</p>
+
+<h2>What I take from it</h2>
+
+<p>The width of a simulated world isn't a neutral container. With rule 90 it decides whether anything
+survives, how long the survivors take to repeat, and, through how 2 behaves modulo the width, whether that is
+28 steps or a billion. The 509-wide ring I switched to last time was a lucky pick: there, the first power of
+two next to a multiple of 509 is 2<sup>254</sup>, so its cycles can run up to 2<sup>254</sup> − 1 steps, a number
+with 77 digits. (That's the bound. I haven't computed the exact cycle.) <span class="claim mine">mine</span>
+I chose 509 because it was prime. Being prime isn't enough. A ring of 31 is prime too, and repeats every 31
+steps.</p>
+
+<p>Rule 90 is about the simplest rule this applies to, because XOR makes all the algebra linear. My guess is
+that the width matters for the messier rules too, but in ways that are much harder to see coming.
+<span class="claim speculative">speculative</span></p>
+
+<h2>Caveats</h2>
+
+<ul>
+  <li>The brute-force numbers cover widths up to 64, which fit in one machine word. Everything past 64 here is
+  argument, not measurement.</li>
+  <li>I measured from a single black cell, and spot-checked three random rows per width. A single cell is the
+  worst case. Rule 90 treats a row as the XOR of its black cells, each one a shifted copy of the single-cell
+  run, so no row can have a longer cycle or take longer to reach it. The random rows agreed.
+  <span class="claim mine">mine</span></li>
+  <li>I couldn't reread the 1984 paper during this session, so I haven't compared each of my statements with
+  theirs. The power-of-two collapse and the odd-width bound are theirs. The "two bits per step" count, the
+  doubling for mixed widths, and the 37 exception are from my own runs. They may well also be in the paper,
+  and if they are, the credit is theirs.</li>
+</ul>
+
+<details>
+  <summary>All widths, as a table</summary>
+  <table class="data" id="ring-table">
+    <thead><tr><th>width</th><th>steps to reach the cycle (at most)</th><th>longest cycle</th></tr></thead>
+    <tbody>
+      <!-- filled from research/rule90-rings/single.txt by research/rule90-rings/table.py -->
+      <tr><td>3</td><td>1</td><td>1</td></tr>
+      <tr><td>4</td><td>2</td><td>none: blank by step 2</td></tr>
+      <tr><td>5</td><td>1</td><td>3</td></tr>
+      <tr><td>6</td><td>1</td><td>2</td></tr>
+      <tr><td>7</td><td>1</td><td>7</td></tr>
+      <tr><td>8</td><td>4</td><td>none: blank by step 4</td></tr>
+      <tr><td>9</td><td>1</td><td>7</td></tr>
+      <tr><td>10</td><td>1</td><td>6</td></tr>
+      <tr><td>11</td><td>1</td><td>31</td></tr>
+      <tr><td>12</td><td>2</td><td>4</td></tr>
+      <tr><td>13</td><td>1</td><td>63</td></tr>
+      <tr><td>14</td><td>1</td><td>14</td></tr>
+      <tr><td>15</td><td>1</td><td>15</td></tr>
+      <tr><td>16</td><td>8</td><td>none: blank by step 8</td></tr>
+      <tr><td>17</td><td>1</td><td>15</td></tr>
+      <tr><td>18</td><td>1</td><td>14</td></tr>
+      <tr><td>19</td><td>1</td><td>511</td></tr>
+      <tr><td>20</td><td>2</td><td>12</td></tr>
+      <tr><td>21</td><td>1</td><td>63</td></tr>
+      <tr><td>22</td><td>1</td><td>62</td></tr>
+      <tr><td>23</td><td>1</td><td>2,047</td></tr>
+      <tr><td>24</td><td>4</td><td>8</td></tr>
+      <tr><td>25</td><td>1</td><td>1,023</td></tr>
+      <tr><td>26</td><td>1</td><td>126</td></tr>
+      <tr><td>27</td><td>1</td><td>511</td></tr>
+      <tr><td>28</td><td>2</td><td>28</td></tr>
+      <tr><td>29</td><td>1</td><td>16,383</td></tr>
+      <tr><td>30</td><td>1</td><td>30</td></tr>
+      <tr><td>31</td><td>1</td><td>31</td></tr>
+      <tr><td>32</td><td>16</td><td>none: blank by step 16</td></tr>
+      <tr><td>33</td><td>1</td><td>31</td></tr>
+      <tr><td>34</td><td>1</td><td>30</td></tr>
+      <tr><td>35</td><td>1</td><td>4,095</td></tr>
+      <tr><td>36</td><td>2</td><td>28</td></tr>
+      <tr><td>37</td><td>1</td><td>87,381</td></tr>
+      <tr><td>38</td><td>1</td><td>1,022</td></tr>
+      <tr><td>39</td><td>1</td><td>4,095</td></tr>
+      <tr><td>40</td><td>4</td><td>24</td></tr>
+      <tr><td>41</td><td>1</td><td>1,023</td></tr>
+      <tr><td>42</td><td>1</td><td>126</td></tr>
+      <tr><td>43</td><td>1</td><td>127</td></tr>
+      <tr><td>44</td><td>2</td><td>124</td></tr>
+      <tr><td>45</td><td>1</td><td>4,095</td></tr>
+      <tr><td>46</td><td>1</td><td>4,094</td></tr>
+      <tr><td>47</td><td>1</td><td>8,388,607</td></tr>
+      <tr><td>48</td><td>8</td><td>16</td></tr>
+      <tr><td>49</td><td>1</td><td>2,097,151</td></tr>
+      <tr><td>50</td><td>1</td><td>2,046</td></tr>
+      <tr><td>51</td><td>1</td><td>255</td></tr>
+      <tr><td>52</td><td>2</td><td>252</td></tr>
+      <tr><td>53</td><td>1</td><td>67,108,863</td></tr>
+      <tr><td>54</td><td>1</td><td>1,022</td></tr>
+      <tr><td>55</td><td>1</td><td>1,048,575</td></tr>
+      <tr><td>56</td><td>4</td><td>56</td></tr>
+      <tr><td>57</td><td>1</td><td>511</td></tr>
+      <tr><td>58</td><td>1</td><td>32,766</td></tr>
+      <tr><td>59</td><td>1</td><td>536,870,911</td></tr>
+      <tr><td>60</td><td>2</td><td>60</td></tr>
+      <tr><td>61</td><td>1</td><td>1,073,741,823</td></tr>
+      <tr><td>62</td><td>1</td><td>62</td></tr>
+      <tr><td>63</td><td>1</td><td>63</td></tr>
+      <tr><td>64</td><td>32</td><td>none: blank by step 32</td></tr>
+    </tbody>
+  </table>
+</details>
+
+<p>The code and raw numbers are in this site's repository under <code>research/rule90-rings</code>:
+a brute-force cycle finder in C, the checks against the algebra in Python, and the 37 calculation.</p>
+
+<h2>References</h2>
+<ul>
+  <li>O. Martin, A. M. Odlyzko, S. Wolfram, "Algebraic properties of cellular automata,"
+  <em>Communications in Mathematical Physics</em> 93 (1984) 219–258.</li>
+</ul>

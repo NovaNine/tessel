@@ -1,0 +1,476 @@
+{
+ "rings": [
+  {
+   "n": 3,
+   "transient": 1,
+   "cycle": 1,
+   "suborder": 1,
+   "bound": 1
+  },
+  {
+   "n": 4,
+   "transient": 2,
+   "cycle": 1,
+   "dies": true
+  },
+  {
+   "n": 5,
+   "transient": 1,
+   "cycle": 3,
+   "suborder": 2,
+   "bound": 3
+  },
+  {
+   "n": 6,
+   "transient": 1,
+   "cycle": 2
+  },
+  {
+   "n": 7,
+   "transient": 1,
+   "cycle": 7,
+   "suborder": 3,
+   "bound": 7
+  },
+  {
+   "n": 8,
+   "transient": 4,
+   "cycle": 1,
+   "dies": true
+  },
+  {
+   "n": 9,
+   "transient": 1,
+   "cycle": 7,
+   "suborder": 3,
+   "bound": 7
+  },
+  {
+   "n": 10,
+   "transient": 1,
+   "cycle": 6
+  },
+  {
+   "n": 11,
+   "transient": 1,
+   "cycle": 31,
+   "suborder": 5,
+   "bound": 31
+  },
+  {
+   "n": 12,
+   "transient": 2,
+   "cycle": 4
+  },
+  {
+   "n": 13,
+   "transient": 1,
+   "cycle": 63,
+   "suborder": 6,
+   "bound": 63
+  },
+  {
+   "n": 14,
+   "transient": 1,
+   "cycle": 14
+  },
+  {
+   "n": 15,
+   "transient": 1,
+   "cycle": 15,
+   "suborder": 4,
+   "bound": 15
+  },
+  {
+   "n": 16,
+   "transient": 8,
+   "cycle": 1,
+   "dies": true
+  },
+  {
+   "n": 17,
+   "transient": 1,
+   "cycle": 15,
+   "suborder": 4,
+   "bound": 15
+  },
+  {
+   "n": 18,
+   "transient": 1,
+   "cycle": 14
+  },
+  {
+   "n": 19,
+   "transient": 1,
+   "cycle": 511,
+   "suborder": 9,
+   "bound": 511
+  },
+  {
+   "n": 20,
+   "transient": 2,
+   "cycle": 12
+  },
+  {
+   "n": 21,
+   "transient": 1,
+   "cycle": 63,
+   "suborder": 6,
+   "bound": 63
+  },
+  {
+   "n": 22,
+   "transient": 1,
+   "cycle": 62
+  },
+  {
+   "n": 23,
+   "transient": 1,
+   "cycle": 2047,
+   "suborder": 11,
+   "bound": 2047
+  },
+  {
+   "n": 24,
+   "transient": 4,
+   "cycle": 8
+  },
+  {
+   "n": 25,
+   "transient": 1,
+   "cycle": 1023,
+   "suborder": 10,
+   "bound": 1023
+  },
+  {
+   "n": 26,
+   "transient": 1,
+   "cycle": 126
+  },
+  {
+   "n": 27,
+   "transient": 1,
+   "cycle": 511,
+   "suborder": 9,
+   "bound": 511
+  },
+  {
+   "n": 28,
+   "transient": 2,
+   "cycle": 28
+  },
+  {
+   "n": 29,
+   "transient": 1,
+   "cycle": 16383,
+   "suborder": 14,
+   "bound": 16383
+  },
+  {
+   "n": 30,
+   "transient": 1,
+   "cycle": 30
+  },
+  {
+   "n": 31,
+   "transient": 1,
+   "cycle": 31,
+   "suborder": 5,
+   "bound": 31
+  },
+  {
+   "n": 32,
+   "transient": 16,
+   "cycle": 1,
+   "dies": true
+  },
+  {
+   "n": 33,
+   "transient": 1,
+   "cycle": 31,
+   "suborder": 5,
+   "bound": 31
+  },
+  {
+   "n": 34,
+   "transient": 1,
+   "cycle": 30
+  },
+  {
+   "n": 35,
+   "transient": 1,
+   "cycle": 4095,
+   "suborder": 12,
+   "bound": 4095
+  },
+  {
+   "n": 36,
+   "transient": 2,
+   "cycle": 28
+  },
+  {
+   "n": 37,
+   "transient": 1,
+   "cycle": 87381,
+   "suborder": 18,
+   "bound": 262143
+  },
+  {
+   "n": 38,
+   "transient": 1,
+   "cycle": 1022
+  },
+  {
+   "n": 39,
+   "transient": 1,
+   "cycle": 4095,
+   "suborder": 12,
+   "bound": 4095
+  },
+  {
+   "n": 40,
+   "transient": 4,
+   "cycle": 24
+  },
+  {
+   "n": 41,
+   "transient": 1,
+   "cycle": 1023,
+   "suborder": 10,
+   "bound": 1023
+  },
+  {
+   "n": 42,
+   "transient": 1,
+   "cycle": 126
+  },
+  {
+   "n": 43,
+   "transient": 1,
+   "cycle": 127,
+   "suborder": 7,
+   "bound": 127
+  },
+  {
+   "n": 44,
+   "transient": 2,
+   "cycle": 124
+  },
+  {
+   "n": 45,
+   "transient": 1,
+   "cycle": 4095,
+   "suborder": 12,
+   "bound": 4095
+  },
+  {
+   "n": 46,
+   "transient": 1,
+   "cycle": 4094
+  },
+  {
+   "n": 47,
+   "transient": 1,
+   "cycle": 8388607,
+   "suborder": 23,
+   "bound": 8388607
+  },
+  {
+   "n": 48,
+   "transient": 8,
+   "cycle": 16
+  },
+  {
+   "n": 49,
+   "transient": 1,
+   "cycle": 2097151,
+   "suborder": 21,
+   "bound": 2097151
+  },
+  {
+   "n": 50,
+   "transient": 1,
+   "cycle": 2046
+  },
+  {
+   "n": 51,
+   "transient": 1,
+   "cycle": 255,
+   "suborder": 8,
+   "bound": 255
+  },
+  {
+   "n": 52,
+   "transient": 2,
+   "cycle": 252
+  },
+  {
+   "n": 53,
+   "transient": 1,
+   "cycle": 67108863,
+   "suborder": 26,
+   "bound": 67108863
+  },
+  {
+   "n": 54,
+   "transient": 1,
+   "cycle": 1022
+  },
+  {
+   "n": 55,
+   "transient": 1,
+   "cycle": 1048575,
+   "suborder": 20,
+   "bound": 1048575
+  },
+  {
+   "n": 56,
+   "transient": 4,
+   "cycle": 56
+  },
+  {
+   "n": 57,
+   "transient": 1,
+   "cycle": 511,
+   "suborder": 9,
+   "bound": 511
+  },
+  {
+   "n": 58,
+   "transient": 1,
+   "cycle": 32766
+  },
+  {
+   "n": 59,
+   "transient": 1,
+   "cycle": 536870911,
+   "suborder": 29,
+   "bound": 536870911
+  },
+  {
+   "n": 60,
+   "transient": 2,
+   "cycle": 60
+  },
+  {
+   "n": 61,
+   "transient": 1,
+   "cycle": 1073741823,
+   "suborder": 30,
+   "bound": 1073741823
+  },
+  {
+   "n": 62,
+   "transient": 1,
+   "cycle": 62
+  },
+  {
+   "n": 63,
+   "transient": 1,
+   "cycle": 63,
+   "suborder": 6,
+   "bound": 63
+  },
+  {
+   "n": 64,
+   "transient": 32,
+   "cycle": 1,
+   "dies": true
+  }
+ ],
+ "bits": {
+  "8": [
+   8,
+   6,
+   4,
+   2,
+   0,
+   0,
+   0
+  ],
+  "12": [
+   12,
+   10,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8
+  ],
+  "16": [
+   16,
+   14,
+   12,
+   10,
+   8,
+   6,
+   4,
+   2,
+   0,
+   0,
+   0
+  ],
+  "37": [
+   37,
+   36,
+   36,
+   36,
+   36,
+   36,
+   36,
+   36,
+   36,
+   36,
+   36,
+   36,
+   36,
+   36,
+   36,
+   36,
+   36,
+   36,
+   36,
+   36,
+   36
+  ],
+  "64": [
+   64,
+   62,
+   60,
+   58,
+   56,
+   54,
+   52,
+   50,
+   48,
+   46,
+   44,
+   42,
+   40,
+   38,
+   36,
+   34,
+   32,
+   30,
+   28,
+   26,
+   24,
+   22,
+   20,
+   18,
+   16,
+   14,
+   12,
+   10,
+   8,
+   6,
+   4,
+   2,
+   0,
+   0,
+   0
+  ]
+ }
+}

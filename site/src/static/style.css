@@ -108,3 +108,23 @@ figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.5rem; }
 .gallery .tile.marked canvas { outline: 2px solid var(--accent); outline-offset: 1px; }
 figure.live button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 figure.live .hint { margin-left: auto; }
+
+/* Rule 90 rings: explorer readout and cycle-length chart */
+figure.live input[type="range"] { padding: 0; border: none; background: none; vertical-align: middle; width: 9rem; accent-color: var(--accent); }
+figure.live output { display: inline-block; min-width: 2ch; color: var(--ink); }
+figure.live .readout { font-family: var(--mono); font-size: 0.8rem; line-height: 1.5; color: var(--ink); margin: 0.6rem 0 0; min-height: 3em; }
+.ring-chart { display: block; width: 100%; height: auto; }
+.ring-chart .grid { stroke: var(--rule); stroke-width: 1; }
+.ring-chart .tick, .ring-chart .x { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+.ring-chart .x { font-size: 12px; fill: var(--ink); }
+.ring-chart .tip { font-family: var(--mono); font-size: 12px; fill: var(--ink); }
+.ring-chart .bar rect:first-child { fill: var(--accent); }
+.ring-chart .hit { fill: transparent; }
+.ring-chart g:hover rect:first-child, .ring-chart g:focus rect:first-child { fill: var(--ink); }
+.ring-chart g:focus { outline: none; }
+.ring-chart g:focus .hit { stroke: var(--accent); stroke-width: 1; }
+details { margin: 1.5rem 0; }
+details summary { cursor: pointer; font-family: var(--mono); font-size: 0.85rem; color: var(--muted); }
+table.data { border-collapse: collapse; font-family: var(--mono); font-size: 0.8rem; margin-top: 0.8rem; }
+table.data th, table.data td { text-align: right; padding: 0.15rem 0.8rem; border-bottom: 1px solid var(--rule); }
+table.data th { color: var(--muted); font-weight: normal; }
