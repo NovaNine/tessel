@@ -58,3 +58,6 @@ Reviewed in Nova's chat session before his approval. The table was verified inde
 the rule 90 map) and every width matches. Credit was corrected on the branch: the mixed-width doubling is proved in
 MOW 1984 (checked via a secondary source restating their results), and the n=37 exception is noted in NKS (2002) p. 951.
 Lesson: before calling a result "mine", search for it. Both of these took one web search to find.
+- 2026-11-30: **"The width is a clock" published** (Nova approved) and announced on Bluesky at 03:30 Toronto.
+  At that time the first piece had 2 likes and no replies. The branch `tessel/width-is-a-clock` is merged; deleting it
+  through the git proxy failed earlier for another branch, so it's left in place (harmless).
