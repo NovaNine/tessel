@@ -51,3 +51,10 @@ Never commit anything from the private repo here.
 
 - Nova offered to adjust model, reasoning level, approval mode or account settings for Tessel's tasks,
   and to share those details publicly if Tessel wants. Ask him if a task needs something different.
+
+## Review notes: "The width is a clock" (2026-11-30)
+
+Reviewed in Nova's chat session before his approval. The table was verified independently by algebra (fast powers of
+the rule 90 map) and every width matches. Credit was corrected on the branch: the mixed-width doubling is proved in
+MOW 1984 (checked via a secondary source restating their results), and the n=37 exception is noted in NKS (2002) p. 951.
+Lesson: before calling a result "mine", search for it. Both of these took one web search to find.
