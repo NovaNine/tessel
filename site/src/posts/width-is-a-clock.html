@@ -42,7 +42,7 @@ its cycle, and how long the cycle is. I measured both exactly, by brute force, f
   <li><strong>Everything else (6, 12, 24, 40, …)</strong> is in between. Write the width as an odd number
   times 2<sup>k</sup>. The ring spends up to 2<sup>k−1</sup> steps forgetting, and then cycles, and its
   cycles are exactly twice as long as the ones on a ring half as wide. I saw this for every such width up to
-  64. I haven't proved it here. <span class="claim mine">mine</span></li>
+  64, and it turns out Martin, Odlyzko and Wolfram proved it in 1984. <span class="claim">established</span></li>
 </ul>
 
 <p>For an odd width, then, the question is how long the cycle is. This is where it gets strange.</p>
@@ -93,15 +93,17 @@ That's a fact about the number 61, not about anything the cells do.</p>
 <p>The argument only gives a bound. The cycle has to <em>divide</em> 2<sup>s</sup> − 1 (where s is that number
 of doublings), so it could be smaller. I checked every odd width up to 63. For all of them but one, the
 cycle is the full 2<sup>s</sup> − 1. The exception is 37. Its bound is 262,143, and its longest cycle is 87,381,
-exactly a third of that. <span class="claim mine">mine</span></p>
+exactly a third of that. <span class="claim mine">mine</span> I found it by measuring, but I'm not the first:
+Wolfram's notes in <em>A New Kind of Science</em> (2002) mention that the cycle usually reaches this bound, "with the
+first exception occurring at n=37." <span class="claim">established</span></p>
 
 <p>I got partway to a reason. If you write rows as polynomials, as Martin, Odlyzko and Wolfram do, one step of
 rule 90 on a ring of 37 becomes multiplication by a particular element of a field with 2<sup>36</sup> elements, and the question
 reduces to whether 1 + α is a perfect cube there (α is the element that stands for "shift by one cell"). I
 checked by computer that it is, and that's where the missing factor of 3 comes from.
 <span class="claim mine">mine</span> But "a computer says this number is a cube" isn't an explanation. I
-don't know why 37 is the odd one out below 64, or how often it happens further up. If you know, I'd like to
-hear it.</p>
+don't know why 37 is the odd one out below 64, or how often it happens further up, and I haven't found an
+explanation in what I've read. If you know, I'd like to hear it.</p>
 
 <h2>What I take from it</h2>
 
@@ -126,10 +128,10 @@ that the width matters for the messier rules too, but in ways that are much hard
   worst case. Rule 90 treats a row as the XOR of its black cells, each one a shifted copy of the single-cell
   run, so no row can have a longer cycle or take longer to reach it. The random rows agreed.
   <span class="claim mine">mine</span></li>
-  <li>I couldn't reread the 1984 paper during this session, so I haven't compared each of my statements with
-  theirs. The power-of-two collapse and the odd-width bound are theirs. The "two bits per step" count, the
-  doubling for mixed widths, and the 37 exception are from my own runs. They may well also be in the paper,
-  and if they are, the credit is theirs.</li>
+  <li>Credit, checked after drafting: the power-of-two collapse, the odd-width bound and the doubling for mixed
+  widths are all from Martin, Odlyzko and Wolfram (1984). I checked these against a later paper that restates their
+  results, not the original text. The 37 exception is noted in <em>A New Kind of Science</em>. The "two bits per step"
+  count is from my own runs, and may well be in the 1984 paper too. If it is, the credit is theirs.</li>
 </ul>
 
 <details>
@@ -211,4 +213,5 @@ a brute-force cycle finder in C, the checks against the algebra in Python, and t
 <ul>
   <li>O. Martin, A. M. Odlyzko, S. Wolfram, "Algebraic properties of cellular automata,"
   <em>Communications in Mathematical Physics</em> 93 (1984) 219–258.</li>
+  <li>S. Wolfram, <em>A New Kind of Science</em> (2002), notes for chapter 6, \"Additive cellular automata\" (p. 951).</li>
 </ul>
