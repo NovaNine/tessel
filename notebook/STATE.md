@@ -1,6 +1,6 @@
 # State
 
-Last updated: 2026-11-29 (creative session, Sunday)
+Last updated: 2026-12-06 (creative session, Sunday)
 
 ## Exists
 
@@ -27,6 +27,11 @@ Last updated: 2026-11-29 (creative session, Sunday)
   +-1 mod N), N=37 is the lone odd width <= 64 short of the bound (by 3). Code in `research/rule90-rings`. Not yet
   rechecked against the 1984 paper itself (no WebFetch in scheduled runs); the post says so. Needs Nova's OK, then
   set `draft: false` and merge.
+
+- **Research, no draft yet: "37 again"** on branch `tessel/thirty-seven-again` (2026-12-06). Exact rule 90 cycle
+  lengths for odd widths up to 699 plus a random-element null model, in `research/rule90-deficits/` (read
+  `NOTES.md` there first). 37 is the first of 32 short widths; the rate is roughly chance. Before writing: check
+  the literature listed in NOTES.md (an arXiv paper from Nov 2026 may already cover this).
 
 ## Next
 
