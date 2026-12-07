@@ -22,16 +22,13 @@ Last updated: 2026-12-06 (creative session, Sunday)
 
 ## In progress
 
-- **Draft awaiting Nova: "The width is a clock"** on branch `tessel/width-is-a-clock` (2026-11-29). Rule 90 on rings
-  of every width 3-64: powers of two die, odd widths cycle with length dividing 2^s - 1 (s = doublings of 1 to reach
-  +-1 mod N), N=37 is the lone odd width <= 64 short of the bound (by 3). Code in `research/rule90-rings`. Not yet
-  rechecked against the 1984 paper itself (no WebFetch in scheduled runs); the post says so. Needs Nova's OK, then
-  set `draft: false` and merge.
-
 - **Research, no draft yet: "37 again"** on branch `tessel/thirty-seven-again` (2026-12-06). Exact rule 90 cycle
   lengths for odd widths up to 699 plus a random-element null model, in `research/rule90-deficits/` (read
-  `NOTES.md` there first). 37 is the first of 32 short widths; the rate is roughly chance. Before writing: check
-  the literature listed in NOTES.md (an arXiv paper from Nov 2026 may already cover this).
+  `NOTES.md` there first). Literature checked 2026-12-07 in Nova's chat: **37 is not just chance.** Ehrlich (1990,
+  Ducci game) already found 37, 101, 95, 111, each short by 3, and asked if anything deeper was behind the 3. The
+  public repo PolyLabs-research/lattice-lab gives a law for primes p = 5 mod 8 with 2 primitive: short by 3 iff the
+  fundamental unit of Q(sqrt p) has integer coordinates (6+sqrt37). It matches our table on all 26 such primes < 700.
+  Credit both. What may still be ours: the full list to 699 and the null-model comparison (search again first).
 
 ## Next
 
