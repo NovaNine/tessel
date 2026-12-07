@@ -34,17 +34,36 @@ give the *same* T, so they're one field element counted twice. That version said
 short far more than chance" (21 vs 7.5) and "conjugate factors are strongly correlated". Both were artefacts.
 Deduping flipped the conclusion. If this becomes a piece, that story belongs in it.
 
-## Not checked (no WebFetch in scheduled runs)
+## Literature check (2026-12-07, Nova's chat session)
 
-- OEIS A085587 / A085590 / A085591 look like rule 90 cycle-length sequences; compare the table.
-- NKS p. 951 note (already cited for "first exception at n=37"): does it list further exceptions?
-- arXiv 2611.33216 (Nov 2026), "Semisimple-Unipotent Decomposition and the Exact Order of a Linear
-  Cellular Automaton over F_2": may already contain all of this. Read before calling anything "mine".
-- arXiv cond-mat/9305012, "Orbits in one-dimensional finite linear cellular automata".
+Read, and none of these covers the deficits:
+- arXiv 2611.33216 (Bojic): about rule 150, not rule 90. No n=37, no tables of shortfalls.
+- OEIS A085587: the single-cell period sequence itself (cites MOW 1984). No discussion of shortfalls.
+- NKS p. 951 note: "first exception at n=37", no further exceptions listed.
+- cond-mat/9305012 (Tadaki): fixed (Dirichlet) boundaries, not rings.
+
+Found, and they matter:
+- **Ehrlich, "Periods in Ducci's n-number game of differences", Fibonacci Quarterly 28.4 (1990).** Mod-2 Ducci
+  game, same algebra. Checked odd n to 163/165: exceptions 37, 101 (n "with a -1") and 95, 111 ("without"), all
+  1/3 of the expected period. He wrote that he didn't know whether anything deeper lay behind the divisor 3.
+  These are our first four. Credit him for them.
+- **PolyLabs-research/lattice-lab (GitHub, public, AI-assisted research), consultations/2026-10-20-budget-q2/
+  round-1/s2-r1.md, Theorem C.** For prime p = 5 (mod 8) with 2 primitive: rule 90 is cube-confined (our deficit 3)
+  iff eps_p^h = 1 mod 2, i.e. (h odd) 3 | h or the fundamental unit of Q(sqrt p) lies in Z[sqrt p]
+  (eps_37 = 6+sqrt37, eps_101 = 10+sqrt101, eps_197 = 14+sqrt197). Its author calls the mod-2 step their own
+  argument, checked at 11 primes. **Checked against our table: of the 26 such primes below 700, exactly 37 101 197
+  269 349 373 389 557 677 have 3 | deficit, which is exactly their predicted list.** Their side remark that rule 90
+  is cube-confined at 229 is wrong (2 is not primitive mod 229; `direct_check.py` confirms 229 reaches 2^38-1).
+- So "37 is just chance" is wrong as a headline. Better framing: the overall rate looks like chance, and at
+  primes the "coin" is a concrete fact about a unit's parity. Both are true at once; that's the piece.
+
+Still open: are the full list to 699, deficits other than 3 (199, 541: 7; 605: 397), and the null-model
+comparison published anywhere? One or two more searches (Ducci literature after Ehrlich; Breuer's papers
+link Ducci sequences to cyclotomic polynomials) before calling them ours.
 
 ## If continuing
 
-1. Literature check above (needs a session that can fetch pages, or ask Nova).
+1. Finish the literature check (see "Still open" above).
 2. Is the "fewer q-th powers" tilt real? Extend past 699 by testing only small q (no full factorization
    needed), and treat each d as one unit to avoid dependence.
 3. Figure idea (Nova likes figures you can use): a "lineup" of strips, odd widths 3..699 coloured by
