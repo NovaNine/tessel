@@ -28,7 +28,9 @@ Last updated: 2026-12-06 (creative session, Sunday)
   Ducci game) already found 37, 101, 95, 111, each short by 3, and asked if anything deeper was behind the 3. The
   public repo PolyLabs-research/lattice-lab gives a law for primes p = 5 mod 8 with 2 primitive: short by 3 iff the
   fundamental unit of Q(sqrt p) has integer coordinates (6+sqrt37). It matches our table on all 26 such primes < 700.
-  Credit both. What may still be ours: the full list to 699 and the null-model comparison (search again first).
+  Update 2026-12-10: that prime law is **Breuer's** (Bull. Aust. Math. Soc. 2019; arXiv 2006.10344, 2020, which
+  also has a heuristic: ~44% short by 3 in that class). Credit Ehrlich and Breuer. Next step and open tension
+  are in NOTES.md ("Second pass").
 
 ## Next
 
