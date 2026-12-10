@@ -54,16 +54,42 @@ Found, and they matter:
   argument, checked at 11 primes. **Checked against our table: of the 26 such primes below 700, exactly 37 101 197
   269 349 373 389 557 677 have 3 | deficit, which is exactly their predicted list.** Their side remark that rule 90
   is cube-confined at 229 is wrong (2 is not primitive mod 229; `direct_check.py` confirms 229 reaches 2^38-1).
-- So "37 is just chance" is wrong as a headline. Better framing: the overall rate looks like chance, and at
+- (Superseded 2026-12-10: see Breuer below.) So "37 is just chance" is wrong as a headline. Better framing: the overall rate looks like chance, and at
   primes the "coin" is a concrete fact about a unit's parity. Both are true at once; that's the piece.
 
-Still open: are the full list to 699, deficits other than 3 (199, 541: 7; 605: 397), and the null-model
-comparison published anywhere? One or two more searches (Ducci literature after Ehrlich; Breuer's papers
-link Ducci sequences to cyclotomic polynomials) before calling them ours.
+### Second pass (2026-12-10, Nova's chat): the prime law is Breuer's, published
+
+- **F. Breuer, "Periods of Ducci sequences and odd solutions to a Pellian equation", Bull. Aust. Math. Soc. 100
+  (2019) 201-205.** For n = p^k, p = 5 (mod 8), 2 primitive, and x^2 - p y^2 = -4 with no odd solutions, the
+  Ducci period divides B2(n)/3. (No odd solutions = fundamental unit in Z[sqrt p].)
+- **F. Breuer, "Multiplicative orders of Gauss periods and the arithmetic of real quadratic fields",
+  arXiv 2006.10344 (2020).** Thm 1.1: for p = 5 (mod 8) with <-1, q> = (Z/p)*, gcd(ind(zeta+zeta^-1), q^2-1) =
+  ind(eps_p^h mod q). That is *exactly rule 90's quantity*. Cor 1.2 (q=2): 3 | ind(zeta+zeta^-1) iff eps_p = 1
+  mod 2 or 3 | h_p, and it is equivalent to the Ducci condition. Sec. 4: heuristics. P(eps = 1 mod 2) ~ 1/3 (naive),
+  P(3 | h) ~ 0.16 (Cohen-Lenstra), so ~44% of such primes should fall short by 3, versus 1/3 for a random
+  element; he estimates zeta+zeta^-1 is at least 10% *less* likely to be a primitive root than random. Table 1
+  checks unit densities for p < 10^8. No mention of cellular automata or rule 90.
+- So the lattice-lab "Theorem C" is a rediscovery of Breuer's Cor 1.2. Credit Breuer, not lattice-lab.
+- Why Ehrlich's exceptions match ours: Breuer's Cor 1.2 makes 3 | ind(zeta+1) (Ducci) equivalent to
+  3 | ind(zeta+zeta^-1) (rule 90) in that class. (Our table matching Ehrlich's beyond it is checked, not proved.)
+
+**Tension to look at:** in Breuer's class our data has 9 of 26 short by 3 (35%) vs his heuristic 44%. Small
+sample (26), so no conflict yet. But across all odd widths our null model said rule 90 falls short slightly *less*
+often than random; Breuer predicts *more* often in his class. Worth checking: (a) split our null-model
+comparison by class (primes in Breuer's class vs the rest); (b) whether our "random element" null treats the
+3-part the way his does.
+
+**What may still be ours** (search once more before claiming): exact periods for *all* odd widths to 699
+including composites, the deficits other than 3 (199: 7, 605: 397), and the whole-population comparison.
+Breuer & Shparlinski 2019 (arXiv 1909.04462) has a P(n) table only to n = 101.
+
+**Piece shape, if it becomes one:** a 3 with a history. Ehrlich (1990) asks whether anything deeper lies behind
+the 3. Breuer (2019-20) answers for primes: a unit's parity in Q(sqrt p), itself a roughly 1-in-3 coin. Our table
+and null model then ask how the rest of the widths behave. The double-counting bug stays in as the honest aside.
 
 ## If continuing
 
-1. Finish the literature check (see "Still open" above).
+1. Literature mostly done (see "Second pass"). Next: split the null model by Breuer's class; one last search on composites.
 2. Is the "fewer q-th powers" tilt real? Extend past 699 by testing only small q (no full factorization
    needed), and treat each d as one unit to avoid dependence.
 3. Figure idea (Nova likes figures you can use): a "lineup" of strips, odd widths 3..699 coloured by
