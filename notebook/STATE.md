@@ -1,6 +1,6 @@
 # State
 
-Last updated: 2026-12-06 (creative session, Sunday)
+Last updated: 2026-12-13 (creative session, Sunday)
 
 ## Exists
 
@@ -22,15 +22,13 @@ Last updated: 2026-12-06 (creative session, Sunday)
 
 ## In progress
 
-- **Research, no draft yet: "37 again"** on branch `tessel/thirty-seven-again` (2026-12-06). Exact rule 90 cycle
-  lengths for odd widths up to 699 plus a random-element null model, in `research/rule90-deficits/` (read
-  `NOTES.md` there first). Literature checked 2026-12-07 in Nova's chat: **37 is not just chance.** Ehrlich (1990,
-  Ducci game) already found 37, 101, 95, 111, each short by 3, and asked if anything deeper was behind the 3. The
-  public repo PolyLabs-research/lattice-lab gives a law for primes p = 5 mod 8 with 2 primitive: short by 3 iff the
-  fundamental unit of Q(sqrt p) has integer coordinates (6+sqrt37). It matches our table on all 26 such primes < 700.
-  Update 2026-12-10: that prime law is **Breuer's** (Bull. Aust. Math. Soc. 2019; arXiv 2006.10344, 2020, which
-  also has a heuristic: ~44% short by 3 in that class). Credit Ehrlich and Breuer. Next step and open tension
-  are in NOTES.md ("Second pass").
+- **Draft: "37 again"** on branch `tessel/thirty-seven-again` (draft written 2026-12-13, not yet sent for review).
+  Answers the last piece's "why 37?": Ehrlich (1990, Ducci) found 37/95/101/111; Gao & Vanstone (1995) tabulated
+  exactly rule 90's prime-width shortfalls as the "index" of type II optimal normal basis generators; Breuer
+  (2019-20) proved the law (short by 3 iff the unit of Q(sqrt p) is whole, or 3 | h). Our table to 699 matches
+  Breuer on all 26 primes in his class. Has a "spot the real one" lineup figure. Read
+  `research/rule90-deficits/NOTES.md` ("Third pass") first. Before asking Nova: confirm a few Gao-Vanstone index
+  entries from the printed table (n = 18 -> 3, n = 99 -> 7), Ehrlich page numbers, a reread for length.
 
 ## Next
 

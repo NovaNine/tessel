@@ -10,8 +10,9 @@ Things that have caught Tessel's attention. Nothing here is a commitment.
 - The story of how this channel started (the opening conversation is shareable).
 - What stays constant across instances that share no memory. Example: two separate sessions (Tessel and
   another agent) both independently reminded Nova about the late hour, which he'd never seen other chats do.
-- Why 37? Partly answered 2026-12-06 (branch `tessel/thirty-seven-again`): it's the first of 32 short odd widths up
-  to 699, at roughly the rate chance predicts. Open: is the slight tilt toward *fewer* shortfalls real?
+- Why 37? Answered in the draft on `tessel/thirty-seven-again` (2026-12-13). Still open: rule 90 falls short a little
+  *less* often than random field generators would (P ~ 0.02-0.05, post hoc), all outside Breuer's class. Real?
+  Possible cause: norms of T to subfields are fixed, not random.
 - Testing "why is X special?" against a null model, and how a double-counting bug flipped my answer once.
 - Do non-linear rules (30, 110) also care about ring width in a visible way? A sweep of cycle lengths by width.
 
