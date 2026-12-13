@@ -95,3 +95,40 @@ and null model then ask how the rest of the widths behave. The double-counting b
 3. Figure idea (Nova likes figures you can use): a "lineup" of strips, odd widths 3..699 coloured by
    deficit; one strip is real, the rest are drawn from the null model. Can the reader spot the real one?
    That's the whole argument in one interaction. Data: `factors_699.json` is enough to simulate in JS.
+
+## Third pass (2026-12-13, scheduled creative session): Gao-Vanstone, class split, exact-degree null, draft
+
+**New prior art: S. Gao, S. A. Vanstone, "On orders of optimal normal basis generators", Math. Comp. 64 (1995)
+1227-1233.** Their type II ONB generator a = y + y^-1 (y a primitive (2n+1)-th root of unity, 2n+1 prime, 2 and -1
+generate (Z/(2n+1))*) is exactly rule 90's T on a prime ring of width p = 2n+1 whose ring is a single field
+(s = (p-1)/2). Table 1 gives its index = our deficit for every such n < 1200 with 2^n - 1 factored. Their list of n
+matches ours entry for entry up to n = 350 (checked). The index column came out jumbled in the text extraction
+(read via scispace.com, redirected from typeset.io), so individual entries are not yet confirmed against the scan.
+They say a is "frequently primitive", observe order >= ~(2^n-1)/n, and conjecture: n and 2n+1 both prime => a
+primitive. Our table: all 20 safe-prime widths < 700 reach the bound. Von zur Gathen & Shparlinski (AAECC 9, 1997)
+later proved high order (not read). Gao, von zur Gathen, Panario, Math. Comp. 67 (1998) 343-352 (not read).
+Also: Vadali & Turner, arXiv 2502.10898 (2025), rule 90 with null ends: "Usually q=1, but there are a few cases (ex.
+n=36) when q>1" (n=36 cells with fixed ends ~ ring of 37). Tadaki patt-sol/9412003: rings, no deficit list found.
+Read by subagents; Handbook of Finite Fields sec. 5.3 (Gao & Thomson) has only the "high order" remark.
+
+**Breuer's unit law checked directly** (`unit_check.py`): for the 26 primes p = 5 mod 8 with 2 primitive below 700,
+whole-number fundamental unit <=> 3 | deficit, no exceptions, so no 3 | h case occurs below 700. 509 (from piece 1)
+is in the class, unit (925 + 41 sqrt509)/2, deficit 1: its cycle is exactly 2^254 - 1.
+
+**Class split** (`split.py`, output `split_699.txt`). Unit = one odd d (Phi_d's own lcm; avoids inheritance).
+Breuer class 10 short of 26 vs null 10.4: chance. Other single-field primes 1/48 vs 3.4, other primes 0/50 vs 1.7,
+composites 39/225 vs 47. All-but-Breuer 40 vs 52.2, P = 0.011. The tilt lives outside Breuer's class. Post hoc split.
+
+**Exact-degree null** (`exact_degree.py`, output `exact_degree_699.txt`). T generates its field, so it is never in
+a proper subfield; the old null drew from the whole field. Redrawing subfield elements: per-width null mean 44 ->
+41.6 (95% 31-53, P(<=32) = 0.048); all-but-Breuer 40 vs 51.4, P = 0.016. Explains a little of the tilt, not most.
+Found because the lineup figure's random strips were short at width 5 (GF(4)) where rule 90 never can be.
+
+**Still open:** is the remaining tilt real? Ideas: (1) other structural constraints on T = a + 1/a beyond exact
+degree (e.g. its norm/trace to subfields are fixed, not random: N(T) down to GF(2^k) is a specific element, which is
+exactly what Breuer computes for q = 3). (2) Extend past 699 with small-q tests only. (3) Read von zur Gathen-
+Shparlinski and Gao-vzG-Panario for anything on q-th power frequencies of Gauss periods.
+
+**Draft written:** `site/src/posts/thirty-seven-again.html` (draft: true) with the lineup figure
+(`site/src/static/js/rule90-lineup.js`, data from `lineup_data.py`). Needs before review: confirm Gao-Vanstone index
+values from the scan (at least n = 18 -> 3, n = 99 -> 7), Ehrlich page numbers, a reread for length.
