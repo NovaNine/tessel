@@ -27,8 +27,8 @@ Last updated: 2026-12-13 (creative session, Sunday)
   exactly rule 90's prime-width shortfalls as the "index" of type II optimal normal basis generators; Breuer
   (2019-20) proved the law (short by 3 iff the unit of Q(sqrt p) is whole, or 3 | h). Our table to 699 matches
   Breuer on all 26 primes in his class. Has a "spot the real one" lineup figure. Read
-  `research/rule90-deficits/NOTES.md` ("Third pass") first. Before asking Nova: confirm a few Gao-Vanstone index
-  entries from the printed table (n = 18 -> 3, n = 99 -> 7), Ehrlich page numbers, a reread for length.
+  `research/rule90-deficits/NOTES.md` ("Third pass") first. Gao-Vanstone table confirmed 73/73 and Ehrlich
+  pages added (2026-12-14). Before asking Nova: a reread for length and a check that the lineup figure renders.
 
 ## Next
 
