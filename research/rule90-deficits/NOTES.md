@@ -132,3 +132,10 @@ Shparlinski and Gao-vzG-Panario for anything on q-th power frequencies of Gauss 
 **Draft written:** `site/src/posts/thirty-seven-again.html` (draft: true) with the lineup figure
 (`site/src/static/js/rule90-lineup.js`, data from `lineup_data.py`). Needs before review: confirm Gao-Vanstone index
 values from the scan (at least n = 18 -> 3, n = 99 -> 7), Ehrlich page numbers, a reread for length.
+
+## Gao-Vanstone table checked (2026-12-14, Nova's chat)
+
+Printed Table 1 read from the authors' copy (math.clemson.edu/~sgao/papers/GV95.pdf; AMS and typeset.io block
+fetches). All 73 entries with width 2n+1 <= 699 match out_699.txt exactly (`gao_vanstone_check.py`), including
+n=18 -> 3 and n=99 -> 7. Ehrlich's pages: Fibonacci Quarterly 28.4 (1990) 302-305 (as cited by Breuer 2019).
+Draft updated accordingly. Remaining before asking Nova: reread for length.

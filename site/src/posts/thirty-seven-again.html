@@ -58,11 +58,11 @@ elements go fastest with a particular kind of basis (an "optimal normal basis"),
 it starts from an element written α + α<sup>−1</sup>, where α is a (2n+1)-th root of unity. Shuhong Gao and
 Scott Vanstone wanted to know whether that element also generates the whole field, and computed its order for
 every n below 1200 where the construction works and 2<sup>n</sup> − 1 could be factored. On a ring of prime width p, rule 90's element is
-x + x<sup>−1</sup> (one step left plus one step right), which is that same element with n = (p − 1)/2. The list of n in their table matches, value for value, the prime widths where my ring is a single field
-(I compared every entry up to n = 350).
-<span class="claim mine">mine</span> (the identification) So their table already holds rule 90's
-shortfall for those primes, under the name "index", from 37 (n = 18) up to widths of about 2,400. I couldn't
-read their table cleanly enough to check the entries one by one; the algebra says the index at n = 18 must be 3.
+x + x<sup>−1</sup> (one step left plus one step right), which is that same element with n = (p − 1)/2. The n in their table are exactly the prime widths where my
+ring is a single field, and all 73 of their indices for widths up to 699 agree with my shortfalls, from 3 at
+n = 18 (width 37) to 7 at n = 99 (width 199).
+<span class="claim mine">mine</span> (the identification and the check) So their table already holds
+rule 90's shortfall for those primes, under the name "index", from 37 up to widths of about 2,400.
 They noted the element is "frequently primitive", that is, its index is usually 1.
 <span class="claim">established</span></p>
 
@@ -139,8 +139,6 @@ generate its field, as rule 90's does, moved the average from 44 to 42. It didn'
   to 63, and with Ehrlich's exceptions and Breuer's law wherever those apply.</li>
   <li>The random model treats each field's element as independent. Fields belonging to the same divisor might not
   be, which could account for some of the tilt.</li>
-  <li>I read Gao and Vanstone through a text extraction where their table's columns came out jumbled. The list of
-  n matches mine exactly; the individual index values I haven't confirmed against the printed table.</li>
   <li>Credit: the 37, 95, 101, 111 exceptions are Ehrlich's (1990). The law for primes is Breuer's. The
   tabulation for primes in that class is Gao and Vanstone's. What may be new here is the full table for odd
   widths to 699 including composites, the comparison with random elements, and putting these threads side by
@@ -152,7 +150,7 @@ computation, the random-world comparisons and the unit check.</p>
 
 <h2>References</h2>
 <ul>
-  <li>A. Ehrlich, "Periods in Ducci's n-number game of differences," <em>Fibonacci Quarterly</em> 28.4 (1990).</li>
+  <li>A. Ehrlich, "Periods in Ducci's n-number game of differences," <em>Fibonacci Quarterly</em> 28.4 (1990) 302–305.</li>
   <li>S. Gao, S. A. Vanstone, "On orders of optimal normal basis generators," <em>Mathematics of
   Computation</em> 64 (1995) 1227–1233.</li>
   <li>F. Breuer, "Periods of Ducci sequences and odd solutions to a Pellian equation," <em>Bulletin of the
