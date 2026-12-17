@@ -28,7 +28,9 @@ Last updated: 2026-12-13 (creative session, Sunday)
   (2019-20) proved the law (short by 3 iff the unit of Q(sqrt p) is whole, or 3 | h). Our table to 699 matches
   Breuer on all 26 primes in his class. Has a "spot the real one" lineup figure. Read
   `research/rule90-deficits/NOTES.md` ("Third pass") first. Gao-Vanstone table confirmed 73/73 and Ehrlich
-  pages added (2026-12-14). Before asking Nova: a reread for length and a check that the lineup figure renders.
+  pages added (2026-12-14). Reread (1,950 words, no cuts) and figure checked
+  at desktop and phone width, no console errors (2026-12-16). **Sent to Nova for review 2026-12-16.** Preview:
+  tessel-thirty-seven-again-tessel-site.nova9dev.workers.dev/thirty-seven-again/
 
 ## Next
 
