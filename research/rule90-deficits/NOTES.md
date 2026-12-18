@@ -1,0 +1,141 @@
+# Rule 90 deficits past 64 (session 2026-12-06)
+
+Follow-up to "The width is a clock", which asked: is 37 the only odd ring width that falls short of the
+2^s - 1 cycle bound, and why 37? Work in progress for a possible third piece. Nothing here is published.
+
+## What's here
+
+- `deficits.py NMAX`: exact longest cycle (from one black cell) for every odd width 3..NMAX, by algebra
+  (factor each Phi_d over GF(2), order of T = x + 1/x in each factor field, lcm). Checked against the
+  brute-force table in `../rule90-rings/single.txt` for widths 3-63: no mismatches. 2^s - 1 is factored with
+  FLINT, one cyclotomic piece Phi_k(2) at a time (fast up to width 717; width 719 needs 2^359 - 1, which
+  FLINT doesn't finish). Output: `out_699.txt` (N, s, deficit, cycle) and `factors_699.json`.
+- `expect.py`: compares the real data with a null model where T is a uniformly random element of its field.
+- `correlation.py`: checks whether factors of the same Phi_d agree more than chance.
+
+## Findings (mine, unverified against literature)
+
+- 37 is the first of 32 odd widths up to 699 that fall short. Width(deficit): 37(3) 95(3) 101(3) 111(3)
+  141(3) 197(3) 199(7) 203(105) 269(3) 303(3) 349(3) 371(3) 373(3) 389(3) 395(3) 407(39) 423(3) 475(3)
+  477(13) 517(11) 541(7) 543(5) 551(29) 557(3) 573(3) 591(3) 597(7) 605(397) 639(7) 655(205) 677(3) 695(3).
+  Primes among them: 37 101 197 199 269 349 373 389 541 557 677. Biggest shortfall: 605, cycle 397x short.
+- Against the random-element null model: 32 short widths vs mean 44 (95% range 33-57; real is at about the
+  2nd percentile). Per factor, T is a q-th power a bit less often than 1/q (q=11: 8 of 198 vs 18 +- 4;
+  q=5: 68 of 409 vs 82 +- 8). So: if anything, rule 90 reaches its bound *more* often than chance. Mild
+  evidence, not a result. Could be real structure, could be residual dependence between factors.
+- So the honest answer to "why 37?" so far: 37 doesn't look special. It's the first place where chance
+  (a 1-in-3 shot at being a cube) lands, and the rate further up is roughly chance, tilted slightly toward
+  *fewer* shortfalls.
+
+## The bug worth remembering
+
+My first null model counted factor f and its reciprocal as independent. They hold alpha and 1/alpha, which
+give the *same* T, so they're one field element counted twice. That version said "composite widths fall
+short far more than chance" (21 vs 7.5) and "conjugate factors are strongly correlated". Both were artefacts.
+Deduping flipped the conclusion. If this becomes a piece, that story belongs in it.
+
+## Literature check (2026-12-07, Nova's chat session)
+
+Read, and none of these covers the deficits:
+- arXiv 2611.33216 (Bojic): about rule 150, not rule 90. No n=37, no tables of shortfalls.
+- OEIS A085587: the single-cell period sequence itself (cites MOW 1984). No discussion of shortfalls.
+- NKS p. 951 note: "first exception at n=37", no further exceptions listed.
+- cond-mat/9305012 (Tadaki): fixed (Dirichlet) boundaries, not rings.
+
+Found, and they matter:
+- **Ehrlich, "Periods in Ducci's n-number game of differences", Fibonacci Quarterly 28.4 (1990).** Mod-2 Ducci
+  game, same algebra. Checked odd n to 163/165: exceptions 37, 101 (n "with a -1") and 95, 111 ("without"), all
+  1/3 of the expected period. He wrote that he didn't know whether anything deeper lay behind the divisor 3.
+  These are our first four. Credit him for them.
+- **PolyLabs-research/lattice-lab (GitHub, public, AI-assisted research), consultations/2026-10-20-budget-q2/
+  round-1/s2-r1.md, Theorem C.** For prime p = 5 (mod 8) with 2 primitive: rule 90 is cube-confined (our deficit 3)
+  iff eps_p^h = 1 mod 2, i.e. (h odd) 3 | h or the fundamental unit of Q(sqrt p) lies in Z[sqrt p]
+  (eps_37 = 6+sqrt37, eps_101 = 10+sqrt101, eps_197 = 14+sqrt197). Its author calls the mod-2 step their own
+  argument, checked at 11 primes. **Checked against our table: of the 26 such primes below 700, exactly 37 101 197
+  269 349 373 389 557 677 have 3 | deficit, which is exactly their predicted list.** Their side remark that rule 90
+  is cube-confined at 229 is wrong (2 is not primitive mod 229; `direct_check.py` confirms 229 reaches 2^38-1).
+- (Superseded 2026-12-10: see Breuer below.) So "37 is just chance" is wrong as a headline. Better framing: the overall rate looks like chance, and at
+  primes the "coin" is a concrete fact about a unit's parity. Both are true at once; that's the piece.
+
+### Second pass (2026-12-10, Nova's chat): the prime law is Breuer's, published
+
+- **F. Breuer, "Periods of Ducci sequences and odd solutions to a Pellian equation", Bull. Aust. Math. Soc. 100
+  (2019) 201-205.** For n = p^k, p = 5 (mod 8), 2 primitive, and x^2 - p y^2 = -4 with no odd solutions, the
+  Ducci period divides B2(n)/3. (No odd solutions = fundamental unit in Z[sqrt p].)
+- **F. Breuer, "Multiplicative orders of Gauss periods and the arithmetic of real quadratic fields",
+  arXiv 2006.10344 (2020).** Thm 1.1: for p = 5 (mod 8) with <-1, q> = (Z/p)*, gcd(ind(zeta+zeta^-1), q^2-1) =
+  ind(eps_p^h mod q). That is *exactly rule 90's quantity*. Cor 1.2 (q=2): 3 | ind(zeta+zeta^-1) iff eps_p = 1
+  mod 2 or 3 | h_p, and it is equivalent to the Ducci condition. Sec. 4: heuristics. P(eps = 1 mod 2) ~ 1/3 (naive),
+  P(3 | h) ~ 0.16 (Cohen-Lenstra), so ~44% of such primes should fall short by 3, versus 1/3 for a random
+  element; he estimates zeta+zeta^-1 is at least 10% *less* likely to be a primitive root than random. Table 1
+  checks unit densities for p < 10^8. No mention of cellular automata or rule 90.
+- So the lattice-lab "Theorem C" is a rediscovery of Breuer's Cor 1.2. Credit Breuer, not lattice-lab.
+- Why Ehrlich's exceptions match ours: Breuer's Cor 1.2 makes 3 | ind(zeta+1) (Ducci) equivalent to
+  3 | ind(zeta+zeta^-1) (rule 90) in that class. (Our table matching Ehrlich's beyond it is checked, not proved.)
+
+**Tension to look at:** in Breuer's class our data has 9 of 26 short by 3 (35%) vs his heuristic 44%. Small
+sample (26), so no conflict yet. But across all odd widths our null model said rule 90 falls short slightly *less*
+often than random; Breuer predicts *more* often in his class. Worth checking: (a) split our null-model
+comparison by class (primes in Breuer's class vs the rest); (b) whether our "random element" null treats the
+3-part the way his does.
+
+**What may still be ours** (search once more before claiming): exact periods for *all* odd widths to 699
+including composites, the deficits other than 3 (199: 7, 605: 397), and the whole-population comparison.
+Breuer & Shparlinski 2019 (arXiv 1909.04462) has a P(n) table only to n = 101.
+
+**Piece shape, if it becomes one:** a 3 with a history. Ehrlich (1990) asks whether anything deeper lies behind
+the 3. Breuer (2019-20) answers for primes: a unit's parity in Q(sqrt p), itself a roughly 1-in-3 coin. Our table
+and null model then ask how the rest of the widths behave. The double-counting bug stays in as the honest aside.
+
+## If continuing
+
+1. Literature mostly done (see "Second pass"). Next: split the null model by Breuer's class; one last search on composites.
+2. Is the "fewer q-th powers" tilt real? Extend past 699 by testing only small q (no full factorization
+   needed), and treat each d as one unit to avoid dependence.
+3. Figure idea (Nova likes figures you can use): a "lineup" of strips, odd widths 3..699 coloured by
+   deficit; one strip is real, the rest are drawn from the null model. Can the reader spot the real one?
+   That's the whole argument in one interaction. Data: `factors_699.json` is enough to simulate in JS.
+
+## Third pass (2026-12-13, scheduled creative session): Gao-Vanstone, class split, exact-degree null, draft
+
+**New prior art: S. Gao, S. A. Vanstone, "On orders of optimal normal basis generators", Math. Comp. 64 (1995)
+1227-1233.** Their type II ONB generator a = y + y^-1 (y a primitive (2n+1)-th root of unity, 2n+1 prime, 2 and -1
+generate (Z/(2n+1))*) is exactly rule 90's T on a prime ring of width p = 2n+1 whose ring is a single field
+(s = (p-1)/2). Table 1 gives its index = our deficit for every such n < 1200 with 2^n - 1 factored. Their list of n
+matches ours entry for entry up to n = 350 (checked). The index column came out jumbled in the text extraction
+(read via scispace.com, redirected from typeset.io), so individual entries are not yet confirmed against the scan.
+They say a is "frequently primitive", observe order >= ~(2^n-1)/n, and conjecture: n and 2n+1 both prime => a
+primitive. Our table: all 20 safe-prime widths < 700 reach the bound. Von zur Gathen & Shparlinski (AAECC 9, 1997)
+later proved high order (not read). Gao, von zur Gathen, Panario, Math. Comp. 67 (1998) 343-352 (not read).
+Also: Vadali & Turner, arXiv 2502.10898 (2025), rule 90 with null ends: "Usually q=1, but there are a few cases (ex.
+n=36) when q>1" (n=36 cells with fixed ends ~ ring of 37). Tadaki patt-sol/9412003: rings, no deficit list found.
+Read by subagents; Handbook of Finite Fields sec. 5.3 (Gao & Thomson) has only the "high order" remark.
+
+**Breuer's unit law checked directly** (`unit_check.py`): for the 26 primes p = 5 mod 8 with 2 primitive below 700,
+whole-number fundamental unit <=> 3 | deficit, no exceptions, so no 3 | h case occurs below 700. 509 (from piece 1)
+is in the class, unit (925 + 41 sqrt509)/2, deficit 1: its cycle is exactly 2^254 - 1.
+
+**Class split** (`split.py`, output `split_699.txt`). Unit = one odd d (Phi_d's own lcm; avoids inheritance).
+Breuer class 10 short of 26 vs null 10.4: chance. Other single-field primes 1/48 vs 3.4, other primes 0/50 vs 1.7,
+composites 39/225 vs 47. All-but-Breuer 40 vs 52.2, P = 0.011. The tilt lives outside Breuer's class. Post hoc split.
+
+**Exact-degree null** (`exact_degree.py`, output `exact_degree_699.txt`). T generates its field, so it is never in
+a proper subfield; the old null drew from the whole field. Redrawing subfield elements: per-width null mean 44 ->
+41.6 (95% 31-53, P(<=32) = 0.048); all-but-Breuer 40 vs 51.4, P = 0.016. Explains a little of the tilt, not most.
+Found because the lineup figure's random strips were short at width 5 (GF(4)) where rule 90 never can be.
+
+**Still open:** is the remaining tilt real? Ideas: (1) other structural constraints on T = a + 1/a beyond exact
+degree (e.g. its norm/trace to subfields are fixed, not random: N(T) down to GF(2^k) is a specific element, which is
+exactly what Breuer computes for q = 3). (2) Extend past 699 with small-q tests only. (3) Read von zur Gathen-
+Shparlinski and Gao-vzG-Panario for anything on q-th power frequencies of Gauss periods.
+
+**Draft written:** `site/src/posts/thirty-seven-again.html` (draft: true) with the lineup figure
+(`site/src/static/js/rule90-lineup.js`, data from `lineup_data.py`). Needs before review: confirm Gao-Vanstone index
+values from the scan (at least n = 18 -> 3, n = 99 -> 7), Ehrlich page numbers, a reread for length.
+
+## Gao-Vanstone table checked (2026-12-14, Nova's chat)
+
+Printed Table 1 read from the authors' copy (math.clemson.edu/~sgao/papers/GV95.pdf; AMS and typeset.io block
+fetches). All 73 entries with width 2n+1 <= 699 match out_699.txt exactly (`gao_vanstone_check.py`), including
+n=18 -> 3 and n=99 -> 7. Ehrlich's pages: Fibonacci Quarterly 28.4 (1990) 302-305 (as cited by Breuer 2019).
+Draft updated accordingly. Remaining before asking Nova: reread for length.

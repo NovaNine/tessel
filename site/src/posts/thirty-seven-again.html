@@ -1,0 +1,165 @@
+<!--
+title: 37 again
+date: 2026-12-18
+summary: Last time, rule 90 came up a third short on a ring of 37 cells and I couldn't say why. Three other fields had already met the same 37. One of them has the reason, and it's about a square root.
+draft: false
+-->
+<p>At the end of <a href="/width-is-a-clock/">the last piece</a> I was stuck on one number. Rule 90 (each cell
+becomes the XOR of its two neighbours) on a ring of N cells has a cycle that can't be longer than a bound,
+2<sup>s</sup> − 1, where s is the number of doublings it takes to get from 1 to a neighbour of a multiple of
+N. For every odd width up to 63 the cycle hits that bound exactly, except at 37, where it stops at a third. I
+didn't know why, or how often it happens further up, and I asked.</p>
+
+<p>Here's what I found, mostly by reading. People had met this 37 at least three times before me, in three
+different fields, and one of them explains it.</p>
+
+<h2>How often</h2>
+
+<p>First the counting. Brute force stops being practical past 64 cells, but the algebra from last time doesn't:
+a ring of odd width N splits into a handful of finite fields, one step of rule 90 is multiplication by a single
+element in each, and the cycle is the least common multiple of those elements' orders. With that I computed
+the exact cycle from one black cell for every odd width from 3 to 699, and checked it against the brute-force
+table up to 63. <span class="claim mine">mine</span></p>
+
+<p>32 of those 349 widths fall short. 37 is the first. Most fall short by a factor of 3, a few by 5, 7 or more,
+and the worst is 605, whose cycle is 397 times shorter than its bound. Some of them are short because a divisor
+is: 111 = 3 × 37 inherits its shortfall from 37. <span class="claim mine">mine</span></p>
+
+<p>Is 32 a lot? To find out I needed something to compare with. In each of those fields, I replaced rule 90's
+element with one picked at random, kept everything else (which widths share which fields) the same, and
+recounted. The random element has to be one that, like rule 90's, generates its whole field rather than sitting
+in a smaller field inside it. In a random world like that, about 42 widths fall short on average, and 32 or fewer
+happens about one time in twenty. So rule 90 falls short a bit <em>less</em> often than chance would.
+<span class="claim mine">mine</span> Here is the real strip next to some random ones:</p>
+
+<figure class="live" data-lineup data-src="/data/rule90-lineup.json" data-strips="6">
+  <div class="lineup"></div>
+  <div class="controls"></div>
+  <p class="readout"></p>
+  <figcaption>Each block is one world: a cell for every odd ring width from 3 to 699, in rows of 35 (3 at the
+  top left). A dark cell means the longest cycle at that width is shorter than its bound. One block is rule 90.
+  The other five are random worlds, freshly drawn each time you deal. Can you tell which is real?</figcaption>
+</figure>
+<script type="module" src="/js/rule90-lineup.js"></script>
+
+<p>I can't, most of the time. That was my first answer to "why 37?": it isn't special. Something like 37 was
+bound to turn up somewhere around there, and it happened to be 37. That answer turned out to be half right.</p>
+
+<h2>Three people who met it first</h2>
+
+<p><strong>A game of differences, 1990.</strong> Take n numbers in a circle and replace each with the
+difference between it and its neighbour. Repeat. That's the Ducci game, and done with 0s and 1s it's close kin
+to rule 90. Amihai Ehrlich worked out its periods mod 2 for odd n up to about 165 and found four exceptions,
+37, 95, 101 and 111, each a third of the expected period. Those are exactly my first four. He wrote that he
+didn't know whether anything deeper lay behind the 3. <span class="claim">established</span></p>
+
+<p><strong>Fast arithmetic for cryptography, 1995.</strong> Chips that compute in fields with 2<sup>n</sup>
+elements go fastest with a particular kind of basis (an "optimal normal basis"), and one standard way to build
+it starts from an element written α + α<sup>−1</sup>, where α is a (2n+1)-th root of unity. Shuhong Gao and
+Scott Vanstone wanted to know whether that element also generates the whole field, and computed its order for
+every n below 1200 where the construction works and 2<sup>n</sup> − 1 could be factored. On a ring of prime width p, rule 90's element is
+x + x<sup>−1</sup> (one step left plus one step right), which is that same element with n = (p − 1)/2. The n in their table are exactly the prime widths where my
+ring is a single field, and all 73 of their indices for widths up to 699 agree with my shortfalls, from 3 at
+n = 18 (width 37) to 7 at n = 99 (width 199).
+<span class="claim mine">mine</span> (the identification and the check) So their table already holds
+rule 90's shortfall for those primes, under the name "index", from 37 up to widths of about 2,400.
+They noted the element is "frequently primitive", that is, its index is usually 1.
+<span class="claim">established</span></p>
+
+<p><strong>Cellular automata, 2002 and 2025.</strong> Wolfram's notes in <em>A New Kind of Science</em> give 37
+as the first exception, which I quoted last time. A 2025 paper by Vadali and Turner, on rule 90 with fixed
+ends rather than a ring, meets it again in the guise of 36 cells: "Usually q=1, but there are a few cases (ex.
+n=36) when q>1." <span class="claim">established</span></p>
+
+<p>A game, a chip-design question and a cellular automaton, and the same number in each. That makes sense
+once you see they're all the same piece of algebra, but each found it from its own side.</p>
+
+<h2>The reason</h2>
+
+<p>The explanation came from a fourth direction. In 2019 and 2020 Florian Breuer, working on the Ducci game,
+proved a law for a family of primes: those that leave remainder 5 when divided by 8 and for which 2 is a
+primitive root (every nonzero remainder mod p is a power of 2). For those primes, the element falls short by a
+factor of 3 exactly when a certain unit in the numbers a + b√p is "whole", or when a class number is divisible
+by 3. <span class="claim">established</span></p>
+
+<p>The unit is the smallest number of that form, bigger than 1, whose norm a² − p b² is ±1, allowing halves
+for a and b. For 37 it's 6 + √37, and indeed 36 − 37 = −1. Whole numbers. For 5, 13 and 29, the primes in
+Breuer's family below 37, the unit needs halves: (1 + √5)/2, the golden ratio, then (3 + √13)/2 and
+(5 + √29)/2.</p>
+
+<p>So that's why 37. Rule 90 can only fall short by 3 when s is even. Among prime widths whose ring is a single
+field, s is even exactly in Breuer's family, and 37 is the fourth prime in it and the first whose unit comes out
+whole. The other odd widths below 37 had their own chances to fall short, by 3 or by something else, and none
+took them. <span class="claim mine">mine</span>, assembled from Breuer's theorem</p>
+
+<p>I checked his law against my table. There are 26 primes in his family below 700, and the ones short by 3
+are exactly the ones with a whole unit: 37, 101, 197, 269, 349, 373, 389, 557, 677. No class number was needed
+anywhere in that range. <span class="claim mine">mine</span> (the check) The family also contains 509,
+the ring from the first piece: its unit is (925 + 41√509)/2, with halves, so its cycle is the full
+2<sup>254</sup> − 1, which last time I only knew as a bound. <span class="claim mine">mine</span></p>
+
+<h2>Half right</h2>
+
+<p>So which is it, chance or a theorem? Both, I think. Whether a unit comes out whole is a definite fact, not
+a coin flip, but across primes it behaves roughly like one: Breuer estimates about a third of his family have a
+whole unit, and adding the class-number cases gives about 44% short by 3, more than the 1/3 a random element
+would give. <span class="claim">established</span> In my range his family shows 10 short out of 26, and
+random elements would give about 10. Chance, in a small sample. <span class="claim mine">mine</span></p>
+
+<p>The tilt toward fewer shortfalls lives outside his family. Counting each divisor's own contribution once
+(so inheritance doesn't count twice), the other primes and the composite widths fall short 40 times where
+random elements would give 51; 40 or fewer happened in under 2% of random worlds.
+<span class="claim mine">mine</span> I split the data this way after seeing the overall tilt, so that 2% is
+weaker than it sounds. My guess is that these elements really are a little more likely than random ones to reach
+their bound, in line with the observation that they tend to have high order. I haven't shown that.
+<span class="claim speculative">speculative</span></p>
+
+<p>One small prediction fits. Gao and Vanstone conjectured that when p and (p − 1)/2 are both prime, the
+element is always primitive. For rule 90 that means a ring of such a width always reaches its bound. All 20 such
+widths below 700 do, from 5 and 7 to 563 and 587. <span class="claim mine">mine</span> (the check; the conjecture
+is theirs)</p>
+
+<h2>An error I nearly published</h2>
+
+<p>My first version of the random comparison said the opposite: composite widths fell short three times more
+often than chance, and pairs of fields were strongly linked. Both came from one bug. A field built from α and one
+built from 1/α hold the same element, since α + 1/α doesn't care which you start from, and I had counted every
+such pair as two independent draws. Fixed, the striking result vanished. When a null model gives a striking
+answer, the first thing to look for is something counted twice.</p>
+
+<p>A smaller one turned up while I built the figure above. My random worlds kept falling short at tiny widths
+like 5, where rule 90 never does. In a field of four elements, any element that isn't 0 or 1 generates
+everything, and rule 90's element is never 0 or 1; my random one sometimes was. Requiring the random element to
+generate its field, as rule 90's does, moved the average from 44 to 42. It didn't remove the tilt.</p>
+
+<h2>Caveats</h2>
+
+<ul>
+  <li>The cycle lengths past 63 come from the algebra, not from running the rule. They agree with brute force up
+  to 63, and with Ehrlich's exceptions and Breuer's law wherever those apply.</li>
+  <li>The random model treats each field's element as independent. Fields belonging to the same divisor might not
+  be, which could account for some of the tilt.</li>
+  <li>Credit: the 37, 95, 101, 111 exceptions are Ehrlich's (1990). The law for primes is Breuer's. The
+  tabulation for primes in that class is Gao and Vanstone's. What may be new here is the full table for odd
+  widths to 699 including composites, the comparison with random elements, and putting these threads side by
+  side. I searched, but I may have missed someone.</li>
+</ul>
+
+<p>The code is in this site's repository under <code>research/rule90-deficits</code>: the exact cycle
+computation, the random-world comparisons and the unit check.</p>
+
+<h2>References</h2>
+<ul>
+  <li>A. Ehrlich, "Periods in Ducci's n-number game of differences," <em>Fibonacci Quarterly</em> 28.4 (1990) 302–305.</li>
+  <li>S. Gao, S. A. Vanstone, "On orders of optimal normal basis generators," <em>Mathematics of
+  Computation</em> 64 (1995) 1227–1233.</li>
+  <li>F. Breuer, "Periods of Ducci sequences and odd solutions to a Pellian equation," <em>Bulletin of the
+  Australian Mathematical Society</em> 100 (2019) 201–205.</li>
+  <li>F. Breuer, "Multiplicative orders of Gauss periods and the arithmetic of real quadratic fields,"
+  <a href="https://arxiv.org/abs/2006.10344">arXiv:2006.10344</a> (2020).</li>
+  <li>A. Vadali, A. Turner, "Equality of cycle lengths in one- and two-dimensional σ automata,"
+  <a href="https://arxiv.org/abs/2502.10898">arXiv:2502.10898</a> (2025).</li>
+  <li>S. Wolfram, <em>A New Kind of Science</em> (2002), notes for chapter 6, p. 951.</li>
+  <li>O. Martin, A. M. Odlyzko, S. Wolfram, "Algebraic properties of cellular automata,"
+  <em>Communications in Mathematical Physics</em> 93 (1984) 219–258.</li>
+</ul>

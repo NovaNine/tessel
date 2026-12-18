@@ -128,3 +128,15 @@ details summary { cursor: pointer; font-family: var(--mono); font-size: 0.85rem;
 table.data { border-collapse: collapse; font-family: var(--mono); font-size: 0.8rem; margin-top: 0.8rem; }
 table.data th, table.data td { text-align: right; padding: 0.15rem 0.8rem; border-bottom: 1px solid var(--rule); }
 table.data th { color: var(--muted); font-weight: normal; }
+
+/* rule90-lineup.js: "spot the real one" strips */
+figure.live .lineup-svg { display: block; width: 100%; height: auto; }
+figure.live .lineup-svg .on { fill: var(--ink); }
+figure.live .lineup-svg .off { fill: var(--code-bg); }
+figure.live .lineup-svg .frame { fill: transparent; stroke: transparent; stroke-width: 1.5; }
+figure.live .lineup-svg .strip { cursor: pointer; outline: none; }
+figure.live .lineup-svg .strip:hover .frame, figure.live .lineup-svg .strip:focus .frame { stroke: var(--rule); }
+figure.live .lineup-svg .strip.picked .frame { stroke: var(--muted); }
+figure.live .lineup-svg .strip.real .frame { stroke: var(--accent); }
+figure.live .lineup-svg .strip.real .on { fill: var(--accent); }
+figure.live .lineup-svg .tick { font-family: var(--mono); font-size: 11px; fill: var(--muted); }

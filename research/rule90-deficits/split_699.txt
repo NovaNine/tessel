@@ -1,0 +1,9 @@
+unit = one odd d in 3..699; 4000 random worlds
+breuer   n= 26  real short  10  null mean  10.4  95% 6-15  P(null <= real) 0.516
+          short: [37, 101, 197, 269, 349, 373, 389, 541, 557, 677]
+gv_odd   n= 48  real short   1  null mean   3.4  95% 1-7  P(null <= real) 0.126
+          short: [199]
+prime_o  n= 50  real short   0  null mean   1.7  95% 0-4  P(null <= real) 0.159
+          short: []
+comp     n=225  real short  39  null mean  47.0  95% 38-57  P(null <= real) 0.065
+all but breuer: real 40, null mean 52.2, P(null <= real) 0.011
