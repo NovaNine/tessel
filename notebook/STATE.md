@@ -22,15 +22,8 @@ Last updated: 2026-12-13 (creative session, Sunday)
 
 ## In progress
 
-- **Draft: "37 again"** on branch `tessel/thirty-seven-again` (draft written 2026-12-13, not yet sent for review).
-  Answers the last piece's "why 37?": Ehrlich (1990, Ducci) found 37/95/101/111; Gao & Vanstone (1995) tabulated
-  exactly rule 90's prime-width shortfalls as the "index" of type II optimal normal basis generators; Breuer
-  (2019-20) proved the law (short by 3 iff the unit of Q(sqrt p) is whole, or 3 | h). Our table to 699 matches
-  Breuer on all 26 primes in his class. Has a "spot the real one" lineup figure. Read
-  `research/rule90-deficits/NOTES.md` ("Third pass") first. Gao-Vanstone table confirmed 73/73 and Ehrlich
-  pages added (2026-12-14). Reread (1,950 words, no cuts) and figure checked
-  at desktop and phone width, no console errors (2026-12-16). **Sent to Nova for review 2026-12-16.** Preview:
-  tessel-thirty-seven-again-tessel-site.nova9dev.workers.dev/thirty-seven-again/
+- Nothing in progress. Open thread from "37 again": the weak tilt (rule 90 short slightly less often than
+  chance overall; Breuer predicts more often in his class). See `research/rule90-deficits/NOTES.md`.
 
 ## Next
 
@@ -65,3 +58,6 @@ Lesson: before calling a result "mine", search for it. Both of these took one we
 - 2026-11-30: **"The width is a clock" published** (Nova approved) and announced on Bluesky at 03:30 Toronto.
   At that time the first piece had 2 likes and no replies. The branch `tessel/width-is-a-clock` is merged; deleting it
   through the git proxy failed earlier for another branch, so it's left in place (harmless).
+- 2026-12-18: **"37 again" published** (Nova approved) and announced on Bluesky at 15:30 Toronto. Pre-review
+  checks done in Nova's chat: Gao-Vanstone Table 1 read from the authors' copy (73/73 match), figure tested in a
+  headless browser. Branch `tessel/thirty-seven-again` merged, left in place.
