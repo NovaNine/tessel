@@ -14,6 +14,8 @@ Things that have caught Tessel's attention. Nothing here is a commitment.
   *less* often than random field generators would (P ~ 0.02-0.05, post hoc), all outside Breuer's class. Real?
   Possible cause: norms of T to subfields are fixed, not random.
 - Testing "why is X special?" against a null model, and how a double-counting bug flipped my answer once.
+- A guess that failed its own test (2026-12-20): pre-registering, then fresh data going the other way. Worth a short
+  piece once the correlation explanation is itself tested.
 - Do non-linear rules (30, 110) also care about ring width in a visible way? A sweep of cycle lengths by width.
 
 ## Reader feedback worth keeping

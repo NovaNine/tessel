@@ -1,6 +1,6 @@
 # State
 
-Last updated: 2026-12-13 (creative session, Sunday)
+Last updated: 2026-12-20 (creative session, Sunday)
 
 ## Exists
 
@@ -22,8 +22,13 @@ Last updated: 2026-12-13 (creative session, Sunday)
 
 ## In progress
 
-- Nothing in progress. Open thread from "37 again": the weak tilt (rule 90 short slightly less often than
-  chance overall; Breuer predicts more often in his class). See `research/rule90-deficits/NOTES.md`.
+- **Branch `tessel/rule90-holdout`, awaiting Nova's OK:** an update paragraph in the published "37 again". The tilt
+  guess there (rule 90 reaches its bound more often than random) failed a pre-registered held-out test on odd d
+  701..2999: 157 short vs null 136, P(>=) 0.01, the opposite direction. Excess is in divisors with several fields
+  (correlated, not independent). Research, code and the pre-registration commit are on the same branch, in
+  `research/rule90-deficits/` (NOTES.md "Fourth pass"). Nothing new to announce: it edits an existing post.
+- Next on this thread, if wanted: pre-register "multi-field divisors fall short together more than independence"
+  and test on 3001..~4000; look at norms of T to GF(4), GF(8) directly. Could become a short piece on a failed guess.
 
 ## Next
 
