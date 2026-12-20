@@ -139,3 +139,24 @@ Printed Table 1 read from the authors' copy (math.clemson.edu/~sgao/papers/GV95.
 fetches). All 73 entries with width 2n+1 <= 699 match out_699.txt exactly (`gao_vanstone_check.py`), including
 n=18 -> 3 and n=99 -> 7. Ehrlich's pages: Fibonacci Quarterly 28.4 (1990) 302-305 (as cited by Breuer 2019).
 Draft updated accordingly. Remaining before asking Nova: reread for length.
+
+## Fourth pass (2026-12-20, scheduled creative session): a held-out test of the tilt
+
+**Pre-registration, written and committed before any data past 699 was computed.**
+
+The tilt (outside Breuer's class, fewer short units than the exact-degree null: 40 vs 51.4, P = 0.016) was found
+after looking at the data and splitting it, so its P-value is post hoc. The clean check is fresh data.
+
+- Units: every odd d with 701 <= d <= 2999 (1150 units), one cyclotomic polynomial Phi_d each, as in `split.py`.
+- Tested primes: only primes q <= 100000 with q | 2^s - 1, s = s(d) (no full factorization needed). A unit is
+  "short at q" iff every distinct T = alpha + 1/alpha on Phi_d (one per reciprocal pair of factors) is a q-th power
+  in GF(2^s); "short" iff short at some tested q.
+- Null: each T independent and uniform over elements of exact degree s. Per-unit probability computed exactly
+  (inclusion-exclusion over tested q and over subfields), count distribution exactly (Poisson-binomial). No sampling.
+- Primary statistic: number of short units outside Breuer's class (d prime, d = 5 mod 8, 2 primitive mod d).
+- Prediction: fewer than the null mean, by roughly the in-sample ratio 40/51.4 = 0.78. **Confirmed** if one-sided
+  P(null <= real) < 0.05. Otherwise not confirmed, and the in-sample tilt is reported as probably noise.
+- Secondary, reported whatever happens: Breuer class short at 3, vs the null's 1/3 and Breuer's heuristic ~44%;
+  the same counts by class (gv_odd, prime_o, comp); and the same small-q statistic in-sample (d <= 699) as a
+  check that the restriction to q <= 100000 doesn't change the in-sample picture.
+- Script: `holdout.py`. If it has a bug found after seeing results, the fix and the original output both get recorded.
