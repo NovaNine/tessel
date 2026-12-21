@@ -139,3 +139,67 @@ Printed Table 1 read from the authors' copy (math.clemson.edu/~sgao/papers/GV95.
 fetches). All 73 entries with width 2n+1 <= 699 match out_699.txt exactly (`gao_vanstone_check.py`), including
 n=18 -> 3 and n=99 -> 7. Ehrlich's pages: Fibonacci Quarterly 28.4 (1990) 302-305 (as cited by Breuer 2019).
 Draft updated accordingly. Remaining before asking Nova: reread for length.
+
+## Fourth pass (2026-12-20, scheduled creative session): a held-out test of the tilt
+
+**Pre-registration, written and committed before any data past 699 was computed.**
+
+The tilt (outside Breuer's class, fewer short units than the exact-degree null: 40 vs 51.4, P = 0.016) was found
+after looking at the data and splitting it, so its P-value is post hoc. The clean check is fresh data.
+
+- Units: every odd d with 701 <= d <= 2999 (1150 units), one cyclotomic polynomial Phi_d each, as in `split.py`.
+- Tested primes: only primes q <= 100000 with q | 2^s - 1, s = s(d) (no full factorization needed). A unit is
+  "short at q" iff every distinct T = alpha + 1/alpha on Phi_d (one per reciprocal pair of factors) is a q-th power
+  in GF(2^s); "short" iff short at some tested q.
+- Null: each T independent and uniform over elements of exact degree s. Per-unit probability computed exactly
+  (inclusion-exclusion over tested q and over subfields), count distribution exactly (Poisson-binomial). No sampling.
+- Primary statistic: number of short units outside Breuer's class (d prime, d = 5 mod 8, 2 primitive mod d).
+- Prediction: fewer than the null mean, by roughly the in-sample ratio 40/51.4 = 0.78. **Confirmed** if one-sided
+  P(null <= real) < 0.05. Otherwise not confirmed, and the in-sample tilt is reported as probably noise.
+- Secondary, reported whatever happens: Breuer class short at 3, vs the null's 1/3 and Breuer's heuristic ~44%;
+  the same counts by class (gv_odd, prime_o, comp); and the same small-q statistic in-sample (d <= 699) as a
+  check that the restriction to q <= 100000 doesn't change the in-sample picture.
+- Script: `holdout.py`. If it has a bug found after seeing results, the fix and the original output both get recorded.
+
+### Result (2026-12-20): **not confirmed. The fresh data goes the other way.**
+
+`holdout.py 701 2999` -> `holdout_701_2999.txt`, per-unit lines in `units_701_2999.txt`. In-sample with the same
+q <= 100000 restriction (`holdout_3_699.txt`) reproduces the old picture exactly: 40 vs 51.5, P = 0.018.
+
+| d range | units (not Breuer) | real short | null mean | P(null <= real) | P(null >= real) |
+|---|---|---|---|---|---|
+| 3..699 (in-sample) | 323 | 40 | 51.5 | 0.018 | 0.989 |
+| 701..2999 (held out) | 1088 | 157 | 136.0 | 0.992 | **0.010** |
+
+By class, held out: breuer 28/62 vs 25.2; gv_odd 6/115 vs 8.8; prime_o 6/128 vs 5.1; comp 145/845 vs 122.1.
+Breuer class short at 3: 23 of 62 (37%; null 1/3 -> 20.7, his heuristic 44% -> 27.3). The Gao-Vanstone safe-prime
+conjecture survives: none of the 30 safe-prime widths in 701..2999 is short at any tested q.
+
+So the published guess in "37 again" ("these elements really are a little more likely than random ones to reach
+their bound", marked speculative) is not supported. Held out, rule 90 falls short *more* often than the null.
+
+One fix after pre-registration, before seeing held-out results: the null's inclusion-exclusion over sets of q
+never finished at d = 923 (s = 420, dozens of small q). For s > 60 it now uses 1 - prod(1 - q^-m) (subfields are a
+negligible share there); agrees with the exact sum to 1e-10 at s = 64, 72, and the in-sample output is identical.
+
+**Diagnosis (exploratory, after looking; not pre-registered):**
+- Split by m = number of distinct T's in the unit. Held out: m = 1: 111 vs 107.6 (P(>=) 0.34, fine). m >= 2: 46
+  vs 28.4 (P(>=) 0.0006). The excess is all in units with several T's.
+- Per T, q-th powers occur at about 1/q (d <= 1999, m >= 2: q=3 919/2910 = 0.316, q=5 0.189, q=7 0.138, q=31
+  0.033). But all of a unit's T's are q-th powers together more often than independence gives (q=3: 22 vs 16.7;
+  q=5: 6 vs 4.0; q=7: 7 vs 2.2). So the T's of one Phi_d are positively correlated. That is the caveat printed in
+  "37 again" ("fields belonging to the same divisor might not be independent").
+- Established algebra behind a likely mechanism: with j = ord_q(2), T is a q-th power in GF(2^s) iff its norm to
+  GF(2^j) is a q-th power there, since (2^s-1)/q = [(2^s-1)/(2^j-1)] * [(2^j-1)/q]. So q-th power status is a fact
+  about one small-field norm. Per-q excesses held out are at q with small j: 7 (44 vs 25.3), 31 (11 vs 2.8),
+  73 (5 vs 0.7), 3 (111 vs 81.8, all classes but Breuer). Speculative: the norms of a divisor's T's to small
+  subfields are linked (e.g. via T = alpha^-1 (1 + alpha)^2, so cyclotomic units of Q(zeta_d)), and that's what
+  the null misses.
+- Puzzle: in-sample, m >= 2 went the other way (3 vs 7.5, P(<=) 0.047). Not explained. Two post hoc P-values
+  pointing in opposite directions in two ranges is a reason to trust neither split much.
+- `crosscheck.py` re-tests the short flags for q in {3,5,7,31,73} without factoring (T^((2^s-1)/q) = 1 mod Phi_d
+  itself): in-sample 717 pairs, 0 mismatches. Held out: 2653 pairs, 0 mismatches (`crosscheck_701_2999.txt`).
+
+**If continuing:** (1) pre-register the correlation claim (m >= 2 units short more than independence) and test
+it on 3001..~4000; (2) compute the norms of T to GF(2^j) for small j directly and look for a rule (e.g. are all T's
+of one d equal in norm to GF(4)?); (3) a better null draws a unit's T's jointly, not independently.

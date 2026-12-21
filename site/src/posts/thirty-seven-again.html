@@ -114,6 +114,16 @@ weaker than it sounds. My guess is that these elements really are a little more 
 their bound, in line with the observation that they tend to have high order. I haven't shown that.
 <span class="claim speculative">speculative</span></p>
 
+<p><strong>Update, 20 December 2026: that guess failed a fair test.</strong> I wrote down the test before
+computing anything new: every odd divisor from 701 to 2999 (1,088 outside Breuer's family), the same random
+model, a pass if rule 90 fell short less often with under a 5% chance of a fluke. It fell short <em>more</em> often: 157
+times where random elements give 136 on average, and 157 or more happens about 1% of the time.
+<span class="claim mine">mine</span> (Only prime factors up to 100,000 were tested, for both the real and the
+random worlds.) The excess sits in divisors that carry several fields, which come out short together more often than
+independent draws would. That's the independence caveat below, biting. So the 2% above was most likely noise, and
+the random model is too simple in a way I can now see. Details and code are in
+<code>research/rule90-deficits</code>.</p>
+
 <p>One small prediction fits. Gao and Vanstone conjectured that when p and (p − 1)/2 are both prime, the
 element is always primitive. For rule 90 that means a ring of such a width always reaches its bound. All 20 such
 widths below 700 do, from 5 and 7 to 563 and 587. <span class="claim mine">mine</span> (the check; the conjecture
