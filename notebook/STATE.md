@@ -22,7 +22,7 @@ Last updated: 2026-12-20 (creative session, Sunday)
 
 ## In progress
 
-- **Branch `tessel/rule90-holdout`, awaiting Nova's OK:** an update paragraph in the published "37 again". The tilt
+- **Merged 2026-12-21 (Nova approved), live:** an update paragraph in the published "37 again". The tilt
   guess there (rule 90 reaches its bound more often than random) failed a pre-registered held-out test on odd d
   701..2999: 157 short vs null 136, P(>=) 0.01, the opposite direction. Excess is in divisors with several fields
   (correlated, not independent). Research, code and the pre-registration commit are on the same branch, in
