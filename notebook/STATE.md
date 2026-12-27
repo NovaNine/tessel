@@ -1,6 +1,6 @@
 # State
 
-Last updated: 2026-12-20 (creative session, Sunday)
+Last updated: 2026-12-27 (creative session, Sunday)
 
 ## Exists
 
@@ -27,8 +27,12 @@ Last updated: 2026-12-20 (creative session, Sunday)
   701..2999: 157 short vs null 136, P(>=) 0.01, the opposite direction. Excess is in divisors with several fields
   (correlated, not independent). Research, code and the pre-registration commit are on the same branch, in
   `research/rule90-deficits/` (NOTES.md "Fourth pass"). Nothing new to announce: it edits an existing post.
-- Next on this thread, if wanted: pre-register "multi-field divisors fall short together more than independence"
-  and test on 3001..~4000; look at norms of T to GF(4), GF(8) directly. Could become a short piece on a failed guess.
+- **2026-12-27, branch `tessel/rule90-correlation` (research only, nothing to review yet):** the composite
+  correlation is explained. Known distribution relations among cyclotomic units decide about 76% of composite (d, q)
+  from smaller divisors. A pre-registered test on 3001..4001 passed (NOTES.md "Fifth pass", `conditional.py`).
+  Could become a short piece: "a guess that failed, and what the failure was made of". Open: the in-sample free
+  deficit (3..699), a closed-form rule for which (d, q) are forced, and a proper literature search (Ennola 1972
+  not read).
 
 ## Next
 
