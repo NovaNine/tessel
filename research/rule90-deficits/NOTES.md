@@ -203,3 +203,49 @@ negligible share there); agrees with the exact sum to 1e-10 at s = 64, 72, and t
 **If continuing:** (1) pre-register the correlation claim (m >= 2 units short more than independence) and test
 it on 3001..~4000; (2) compute the norms of T to GF(2^j) for small j directly and look for a rule (e.g. are all T's
 of one d equal in norm to GF(4)?); (3) a better null draws a unit's T's jointly, not independently.
+
+## Fifth pass (2026-12-27, scheduled creative session): relations among cyclotomic units
+
+**Idea.** T_k = alpha^-k (1 + alpha^k)^2, and the 1 + alpha^k are reductions mod 2 of cyclotomic units
+1 - zeta^k. Those satisfy known relations: the distribution relations (from prod_i (1 - x zeta_p^i) = 1 - x^p) and
+parity (1 - zeta^-k = -zeta^-k (1 - zeta^k)). In characteristic 2, Frobenius adds y(2k) = 2 y(k). Written as linear
+equations for the q-th-power characters y(e, k) = chi(1 + alpha_e^k) over all divisors e of d, they are the
+system in `relations.py` (docstring has the details). For odd q, distribution and parity generate all relations
+among cyclotomic units up to 2-torsion (Bass 1966; Ennola 1972 found extra relations, of order 2). *Established
+algebra; my application of it here, not yet searched for in the literature on rule 90 / Ducci.*
+
+**Checks (deterministic):**
+- `relations.py check 3 401`: every relation row holds on the real field values (103,712 rows, 0 failures). The
+  system's short flags agree with `holdout.py` in all 393 (d, q) cases tested (q in 3, 5, 7, 31, 73).
+- `span_check.py`: for composites, the Galois conjugates of the real point span the model's whole solution
+  space (15, 21, 45, 69, 75, 105, 165, 201, 153, 123, 65, 85, 91 at their q). So no *linear* relation is missing.
+
+**Unconditional relation null** (`relations.py null`, `compare_rel.py`): treat every y as uniform on the
+solution space. Some units are *forced* short: 23 in 3..699 (39, 55, 111, 175, 183, 253, ... 605, 655, 667),
+all really short. But overall this null over-predicts (in-sample 66.7 vs 40 real), because it treats the values at
+smaller divisors as random when they are fixed facts.
+
+**Conditional null** (`conditional.py`, composites only, q in 3, 5, 7, 31, 73): fix every proper divisor's values to
+the real ones; only level d is free. Then most (d, q) are *determined* (P = 0 or 1), and always correctly:
+
+| range | determined, P=1 (really short) | determined, P=0 (really short) | free: real / expected | P(<=) / P(>=) |
+|---|---|---|---|---|
+| 3..699 | 31 (31) | 365 (0) | 13 / 25.0 (n=171) | 0.002 / 0.999 |
+| 701..2999 | 109 (109) | 1573 (0) | 72 / 71.2 (n=606) | 0.574 / 0.480 |
+
+So held out, the composite excess that broke the tilt guess sits in *forced* units (q=7: 30 forced + 8 free vs 5.1
+expected for the free ones; independence null said 25.3 for all). The free remainder matches chance.
+Exploratory and after looking at 701..2999. Unexplained: the in-sample free deficit (13 vs 25). Maybe small fields
+(the null ignores that T has exact degree s, which matters for small s); not checked.
+
+### Pre-registration (written and committed before computing anything for d > 2999)
+
+- Units: composite odd d, 3001 <= d <= 4001; primes q in {3, 5, 7, 31, 73} with q | 2^s - 1. Script:
+  `conditional.py 3001 4001` (as committed with this note).
+- Prediction 1 (algebra, must hold): every determined case (P = 0 or 1) agrees with the real short flag.
+  Any disagreement means a bug or a wrong relation, and the whole fifth pass is suspect.
+- Prediction 2 (primary statistic): pooled over free cases, the count of really short (d, q) is consistent with
+  the conditional null: two-sided, both P(<=) and P(>=) at least 0.025. If P(<=) < 0.025 the in-sample deficit
+  is probably real (and needs a reason); if P(>=) < 0.025 there is correlation the relations don't capture.
+- Secondary, reported whatever happens: per q, forced-short count and free real/expected; the share of (d, q)
+  that is determined.
