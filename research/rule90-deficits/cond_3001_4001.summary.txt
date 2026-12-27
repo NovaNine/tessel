@@ -1,0 +1,17 @@
+composite d in 3001..4001: per q and conditional class, units / really short / expected
+q=  3 free  n= 113 real short   21 expected    17.7
+q=  3 p=0   n= 185 real short    0 expected     0.0
+q=  3 p=1   n=  26 real short   26 expected    26.0
+q=  5 free  n=  90 real short    8 expected     7.9
+q=  5 p=0   n= 141 real short    0 expected     0.0
+q=  5 p=1   n=   1 real short    1 expected     1.0
+q=  7 free  n=  28 real short    3 expected     1.9
+q=  7 p=0   n= 208 real short    0 expected     0.0
+q=  7 p=1   n=  12 real short   12 expected    12.0
+q= 31 free  n=  13 real short    0 expected     0.1
+q= 31 p=0   n= 129 real short    0 expected     0.0
+q= 31 p=1   n=   2 real short    2 expected     2.0
+q= 73 p=0   n=  85 real short    0 expected     0.0
+q= 73 p=1   n=   2 real short    2 expected     2.0
+determined cases that disagree with reality: 0
+PRIMARY: free cases, all q pooled: n=244 real short 32 expected 27.6  P(<=) 0.856  P(>=) 0.198

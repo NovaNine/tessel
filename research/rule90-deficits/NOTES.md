@@ -252,3 +252,22 @@ Exploratory and after looking at 701..2999. Unexplained: the in-sample free defi
   is probably real (and needs a reason); if P(>=) < 0.025 there is correlation the relations don't capture.
 - Secondary, reported whatever happens: per q, forced-short count and free real/expected; the share of (d, q)
   that is determined.
+
+### Result (2026-12-27): **both predictions hold.**
+
+`conditional.py 3001 4001` -> `cond_3001_4001.txt`, summary `cond_3001_4001.summary.txt` (about 50 minutes).
+- Prediction 1: 0 of 791 determined cases disagree with reality (43 forced short, all short; 748 forced not
+  short, none short).
+- Prediction 2: free cases pooled, 32 really short vs 27.6 expected (n = 244), P(<=) 0.856, P(>=) 0.198. Consistent.
+- Secondary: 76% of (d, q) are determined by smaller divisors. Per q, free real/expected: 3: 21/17.7, 5: 8/7.9,
+  7: 3/1.9, 31: 0/0.1, 73: no free cases. Forced short: 3: 26, 5: 1, 7: 12, 31: 2, 73: 2.
+
+**What this says (mine, with the algebra established):** for composite widths, whether rule 90 falls short at q is
+mostly not a coin flip at all. The distribution relations tie the level-d values to the smaller divisors' values,
+and for about three quarters of (d, q) that settles it. The "multi-field divisors fall short together" excess that
+sank the tilt guess is these forced cases; what's left behaves like chance on fresh data. Open: the in-sample free
+deficit (3..699: 13 vs 25, P = 0.002) didn't recur in either later range; small-field effects are a guess.
+Not checked: whether a closed-form rule says which (d, q) are forced (e.g. 39 = 3*13, 55 = 5*11, 111 = 3*37 at 3).
+Literature: nothing found applying cyclotomic-unit relations to rule 90 / Ducci periods (3 searches, 2026-12-27);
+Breuer, Lotter, van der Merwe (FFA 2008) relate Ducci periods to cyclotomic polynomials and orders in GF(2^s),
+without units, going by the zbMATH review. Not a thorough search.
