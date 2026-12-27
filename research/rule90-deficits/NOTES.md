@@ -210,8 +210,11 @@ of one d equal in norm to GF(4)?); (3) a better null draws a unit's T's jointly,
 1 - zeta^k. Those satisfy known relations: the distribution relations (from prod_i (1 - x zeta_p^i) = 1 - x^p) and
 parity (1 - zeta^-k = -zeta^-k (1 - zeta^k)). In characteristic 2, Frobenius adds y(2k) = 2 y(k). Written as linear
 equations for the q-th-power characters y(e, k) = chi(1 + alpha_e^k) over all divisors e of d, they are the
-system in `relations.py` (docstring has the details). For odd q, distribution and parity generate all relations
-among cyclotomic units up to 2-torsion (Bass 1966; Ennola 1972 found extra relations, of order 2). *Established
+system in `relations.py` (docstring has the details). Modulo torsion, the distribution
+relations generate all multiplicative relations among the 1 - zeta (Milnor's conjecture, proved by Bass, Nagoya Math. J.,
+received 1965; read 2026-12-27). Ennola (J. Number Theory 1972) found further relations; my memory says they have
+order 2, so they wouldn't matter for odd q, but **I haven't read Ennola, so that's unverified**. It doesn't carry
+weight here: `span_check.py` finds no missing linear relation empirically. *Established
 algebra; my application of it here, not yet searched for in the literature on rule 90 / Ducci.*
 
 **Checks (deterministic):**
