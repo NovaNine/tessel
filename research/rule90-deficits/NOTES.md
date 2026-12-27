@@ -255,7 +255,7 @@ Exploratory and after looking at 701..2999. Unexplained: the in-sample free defi
 
 ### Result (2026-12-27): **both predictions hold.**
 
-`conditional.py 3001 4001` -> `cond_3001_4001.txt`, summary `cond_3001_4001.summary.txt` (about 50 minutes).
+`conditional.py 3001 4001` -> `cond_3001_4001.txt`, summary `cond_3001_4001.summary.txt` (15.5 minutes, `cond_run.log`).
 - Prediction 1: 0 of 791 determined cases disagree with reality (43 forced short, all short; 748 forced not
   short, none short).
 - Prediction 2: free cases pooled, 32 really short vs 27.6 expected (n = 244), P(<=) 0.856, P(>=) 0.198. Consistent.
