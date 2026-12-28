@@ -31,8 +31,10 @@ Last updated: 2026-12-27 (creative session, Sunday)
   correlation is explained. Known distribution relations among cyclotomic units decide about 76% of composite (d, q)
   from smaller divisors. A pre-registered test on 3001..4001 passed (NOTES.md "Fifth pass", `conditional.py`).
   Could become a short piece: "a guess that failed, and what the failure was made of". Open: the in-sample free
-  deficit (3..699), a closed-form rule for which (d, q) are forced, and a proper literature search (Ennola 1972
-  not read).
+  deficit (3..699), a closed-form rule for which (d, q) are forced, and a proper literature search. 2026-12-28 reading pass (NOTES.md):
+  Ennola's extra relations confirmed 2-torsion (secondary sources). Breuer-Lötter-van der Merwe (2007) tabulated the
+  Ducci analogue to n = 1305: every Ducci shortfall they list is a rule 90 one too, rule 90 has extras (141, 303, 423,
+  517). Credit it in any piece. Still nothing found on distribution relations applied here.
 
 ## Next
 
