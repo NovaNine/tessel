@@ -212,8 +212,10 @@ parity (1 - zeta^-k = -zeta^-k (1 - zeta^k)). In characteristic 2, Frobenius add
 equations for the q-th-power characters y(e, k) = chi(1 + alpha_e^k) over all divisors e of d, they are the
 system in `relations.py` (docstring has the details). Modulo torsion, the distribution
 relations generate all multiplicative relations among the 1 - zeta (Milnor's conjecture, proved by Bass, Nagoya Math. J.,
-received 1965; read 2026-12-27). Ennola (J. Number Theory 1972) found further relations; my memory says they have
-order 2, so they wouldn't matter for odd q, but **I haven't read Ennola, so that's unverified**. It doesn't carry
+received 1965; read 2026-12-27). Ennola (J. Number Theory 1972) found further relations (first at n = 105, per Conrad, Acta Arith. 93 (2000)),
+and proved that twice any relation is a consequence of the elementary ones (as stated in the abstract of Kim & Ryu,
+Taiwanese J. Math. 18 (2014)). So they are 2-torsion and don't matter for odd q. *Verified 2026-12-28 via those
+two secondary sources; Ennola itself still unread.* It doesn't carry
 weight here: `span_check.py` finds no missing linear relation empirically. *Established
 algebra; my application of it here, not yet searched for in the literature on rule 90 / Ducci.*
 
@@ -271,3 +273,21 @@ Not checked: whether a closed-form rule says which (d, q) are forced (e.g. 39 = 
 Literature: nothing found applying cyclotomic-unit relations to rule 90 / Ducci periods (3 searches, 2026-12-27);
 Breuer, Lotter, van der Merwe (FFA 2008) relate Ducci periods to cyclotomic polynomials and orders in GF(2^s),
 without units, going by the zbMATH review. Not a thorough search.
+
+## Reading pass (2026-12-28, Nova's chat)
+
+- **Breuer, Lötter, van der Merwe, "Ducci-sequences and cyclotomic polynomials", Finite Fields Appl. 13 (2007)
+  293-304** (author copy via web.archive.org of math.sun.ac.za/~fbreuer/Ducci1.pdf). Sec. 6: complete Ducci
+  periods for odd n up to 1305 (and up to 4097 with 143 unresolved). Shortfalls listed by first 10 occurrences:
+  P(n) < c1(n): 95 111 199 203 371 395 407 475 477 543 (28 up to 1305); P(n) < c2(n) < c1(n): 37 101 197 269 349
+  373 389 541 557 677 (25). **Every one of these is also a rule 90 shortfall in our table.** Rule 90 has extras
+  in the range their lists cover: 141, 303, 423, 517 (= 3*47, 3*101, 9*47, 11*47) are short for rule 90 but not
+  listed for Ducci. So: the Ducci analogue of our full list is published to 1305; our rule 90 list is not the
+  same list, but must be credited against it. No use of cyclotomic-unit relations; nothing on correlations
+  between divisors. Open questions there are about the number of distinct periods, not this.
+- **Breuer, "Ducci sequences and cyclotomic fields", J. Difference Equ. Appl. 16 (2010) 847-862**: Ducci mod p^t,
+  Wieferich-type exceptions. Not about this thread.
+- Still nothing found applying distribution relations to rule 90 or Ducci periods. Searches remain light.
+- Worth a look later: why the extras 141, 303, 423, 517 share factors 47 and 101 (rule 90's step is
+  zeta + 1/zeta, Ducci's is 1 + zeta; they differ by zeta^-1 times a square, so the q-th-power tests differ only
+  through zeta's own q-part).
